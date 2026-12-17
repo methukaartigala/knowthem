@@ -1,0 +1,2193 @@
+[
+ {
+  "id": "favour-01",
+  "text": "What's their favourite film?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-02",
+  "text": "What's their favourite TV show?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-03",
+  "text": "What's their favourite book or author?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-04",
+  "text": "What's their favourite band or musician?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-05",
+  "text": "What's their favourite song right now?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-06",
+  "text": "What's their favourite colour?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-07",
+  "text": "What's their favourite season?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-08",
+  "text": "What's their favourite holiday of the year?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-09",
+  "text": "What's their favourite place they've ever visited?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-10",
+  "text": "What's their favourite animal?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-11",
+  "text": "What's their favourite sport or team to watch?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-12",
+  "text": "What's their favourite video game or board game?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-13",
+  "text": "What's their favourite way to spend a Sunday?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-14",
+  "text": "What's their favourite smell?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-15",
+  "text": "What's their favourite time of day?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-16",
+  "text": "What's their favourite app on their phone?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-17",
+  "text": "What's their favourite item of clothing?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-18",
+  "text": "What's their favourite memory from childhood?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-19",
+  "text": "What's their favourite joke or kind of humour?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-20",
+  "text": "What's their favourite thing about where they live?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-21",
+  "text": "What's their favourite weather?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-22",
+  "text": "What's their favourite podcast, channel or creator?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-23",
+  "text": "What's their favourite thing to do with friends?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-24",
+  "text": "What's their favourite gift they've ever received?",
+  "category": "favourites",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "favour-25",
+  "text": "Do they prefer mornings or evenings?",
+  "category": "favourites",
+  "answerType": "choice",
+  "options": [
+   "Mornings",
+   "Evenings",
+   "Neither"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "favour-26",
+  "text": "Do they prefer the beach or the mountains?",
+  "category": "favourites",
+  "answerType": "choice",
+  "options": [
+   "Beach",
+   "Mountains",
+   "Neither"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "favour-27",
+  "text": "Do they prefer cats or dogs?",
+  "category": "favourites",
+  "answerType": "choice",
+  "options": [
+   "Cats",
+   "Dogs",
+   "Both",
+   "Neither"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "food-01",
+  "text": "What's their go-to comfort food?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-02",
+  "text": "What's their favourite cuisine?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-03",
+  "text": "What's their order at their favourite restaurant?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-04",
+  "text": "What food do they absolutely refuse to eat?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-05",
+  "text": "How do they take their coffee or tea?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-06",
+  "text": "What's their favourite dessert?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-07",
+  "text": "What's their favourite snack?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-08",
+  "text": "What's their favourite breakfast?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-09",
+  "text": "What's their signature dish, if they cook?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-10",
+  "text": "What's their favourite drink (alcoholic or not)?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-11",
+  "text": "What's their favourite pizza topping?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-12",
+  "text": "What food do they eat way too much of?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-13",
+  "text": "What's the spiciest thing they'll happily eat?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-14",
+  "text": "What's their favourite fruit?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-15",
+  "text": "What's their favourite sweet or candy?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-16",
+  "text": "What do they order at a fast-food place?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-17",
+  "text": "What's their favourite thing to eat when they're ill?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-18",
+  "text": "What food reminds them of home?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-19",
+  "text": "What's their food guilty pleasure?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-20",
+  "text": "What would be their last meal on earth?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "food-21",
+  "text": "Do they like spicy food?",
+  "category": "food",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "food-22",
+  "text": "Do they like cooking?",
+  "category": "food",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "food-23",
+  "text": "Are they a picky eater?",
+  "category": "food",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "food-24",
+  "text": "Do they like trying new foods?",
+  "category": "food",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "food-25",
+  "text": "How adventurous are they with food?",
+  "category": "food",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "food-26",
+  "text": "Do they eat breakfast every day?",
+  "category": "food",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "food-27",
+  "text": "What's their favourite restaurant?",
+  "category": "food",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-01",
+  "text": "What time do they usually wake up?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-02",
+  "text": "What time do they usually go to bed?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-03",
+  "text": "What's the first thing they do in the morning?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-04",
+  "text": "How do they unwind after a long day?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-05",
+  "text": "What's their go-to way to procrastinate?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-06",
+  "text": "What do they do when they can't sleep?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-07",
+  "text": "How do they get to work or school?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-08",
+  "text": "What do they do on a typical Saturday?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-09",
+  "text": "What's a daily routine they never skip?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-10",
+  "text": "How often do they exercise, and how?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-11",
+  "text": "How do they like to travel — plan everything or wing it?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-12",
+  "text": "What's their phone's wallpaper?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-13",
+  "text": "What do they usually do on a long journey?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-14",
+  "text": "What's a habit they're trying to build or break?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-15",
+  "text": "Do they text back quickly?",
+  "category": "habits",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "habits-16",
+  "text": "Are they usually early, on time or late?",
+  "category": "habits",
+  "answerType": "choice",
+  "options": [
+   "Early",
+   "On time",
+   "Late"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "habits-17",
+  "text": "Are they a night owl?",
+  "category": "habits",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "habits-18",
+  "text": "Do they keep their space tidy?",
+  "category": "habits",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "habits-19",
+  "text": "Do they snooze their alarm?",
+  "category": "habits",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "habits-20",
+  "text": "Do they like being the centre of attention?",
+  "category": "habits",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "habits-21",
+  "text": "How organised are they?",
+  "category": "habits",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "habits-22",
+  "text": "How much do they enjoy being alone?",
+  "category": "habits",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "habits-23",
+  "text": "What do they do to celebrate good news?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-24",
+  "text": "What do they do when they're stressed?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-25",
+  "text": "What do they always carry with them?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-26",
+  "text": "How do they like to spend their money on small treats?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "habits-27",
+  "text": "What's their go-to excuse for being late?",
+  "category": "habits",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-01",
+  "text": "Where did they grow up?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-02",
+  "text": "Which school(s) did they go to?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-03",
+  "text": "What was their first job?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-04",
+  "text": "What did they want to be when they were little?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-05",
+  "text": "What's their most embarrassing moment (that they've told me about)?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-06",
+  "text": "What's the best trip they've ever taken?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-07",
+  "text": "What's their earliest memory?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-08",
+  "text": "What was their favourite subject at school?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-09",
+  "text": "Who was their best friend growing up?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-10",
+  "text": "What's a pivotal moment that changed their path?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-11",
+  "text": "What's the hardest thing they've been through (only what they've shared)?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-12",
+  "text": "What's the proudest moment of their life so far?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-13",
+  "text": "Where have they lived over the years?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-14",
+  "text": "What was their first car, phone or big purchase?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-15",
+  "text": "What's an old hobby they gave up?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-16",
+  "text": "What was their favourite childhood toy or game?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-17",
+  "text": "What's the longest they've lived in one place?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-18",
+  "text": "What did they study or train in?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-19",
+  "text": "What was the first concert they went to?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-20",
+  "text": "What's the best advice they've been given?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-21",
+  "text": "What was their nickname growing up?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-22",
+  "text": "What's their biggest travel mishap?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-23",
+  "text": "What's a story they love to tell?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-24",
+  "text": "What's a mistake they learned the most from?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-25",
+  "text": "Which decade of music do they love most?",
+  "category": "history",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "histor-26",
+  "text": "Have they ever broken a bone?",
+  "category": "history",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "histor-27",
+  "text": "Did they enjoy school?",
+  "category": "history",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "family-01",
+  "text": "How many siblings do they have?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-02",
+  "text": "What are their parents' names?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-03",
+  "text": "Who in their family are they closest to?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-04",
+  "text": "What's their relationship with their parents like?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-05",
+  "text": "Do they have a family tradition they love?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-06",
+  "text": "What does their family do for the holidays?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-07",
+  "text": "Who do they take after most in the family?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-08",
+  "text": "What's a family recipe they love?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-09",
+  "text": "Where does their extended family live?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-10",
+  "text": "What's their favourite family story?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-11",
+  "text": "Do they have pets? What are their names?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-12",
+  "text": "What was the family pet growing up?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-13",
+  "text": "What do they call their parents or grandparents?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-14",
+  "text": "Which relative makes them laugh the most?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-15",
+  "text": "Do they want kids (only if they've said)?",
+  "category": "family",
+  "answerType": "choice",
+  "options": [
+   "Yes",
+   "No",
+   "Maybe",
+   "Already have",
+   "Not sure"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "family-16",
+  "text": "What's their role in their friend group — the planner, the funny one, the listener?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-17",
+  "text": "Do they see their family often?",
+  "category": "family",
+  "answerType": "choice",
+  "options": [
+   "Weekly",
+   "Monthly",
+   "A few times a year",
+   "Rarely"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "family-18",
+  "text": "Are they the oldest, middle, youngest or only child?",
+  "category": "family",
+  "answerType": "choice",
+  "options": [
+   "Oldest",
+   "Middle",
+   "Youngest",
+   "Only child"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "family-19",
+  "text": "Who is their closest friend besides me?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-20",
+  "text": "What do they love most about their family?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-21",
+  "text": "What's something their family teases them about?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-22",
+  "text": "What's something they inherited from a family member?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-23",
+  "text": "How do they celebrate their birthday?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-24",
+  "text": "Who do they call first with good news?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-25",
+  "text": "Who do they call first with bad news?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-26",
+  "text": "What did they learn from their grandparents?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "family-27",
+  "text": "What's their partner's or ex's name (only if they've told me)?",
+  "category": "family",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-01",
+  "text": "What's their opinion on pineapple on pizza?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-02",
+  "text": "What do they think is the best decade for music?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-03",
+  "text": "What's their take on remote vs. office work?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-04",
+  "text": "What's a hill they will die on?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-05",
+  "text": "What do they think is the most overrated thing?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-06",
+  "text": "What do they think is the most underrated thing?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-07",
+  "text": "What's their opinion on social media?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-08",
+  "text": "What do they think about early mornings?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-09",
+  "text": "What's their view on tipping?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-10",
+  "text": "What's their favourite era of history?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-11",
+  "text": "What do they think of reality TV?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-12",
+  "text": "Do they think the book is better than the movie?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-13",
+  "text": "Do they believe in love at first sight?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-14",
+  "text": "Do they believe in ghosts?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-15",
+  "text": "Do they believe in aliens?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-16",
+  "text": "Do they think astrology is fun or nonsense?",
+  "category": "opinions",
+  "answerType": "choice",
+  "options": [
+   "Fun",
+   "Nonsense",
+   "Believe it",
+   "Indifferent"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "opinio-17",
+  "text": "Is a hot dog a sandwich?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-18",
+  "text": "Is cereal a soup?",
+  "category": "opinions",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-19",
+  "text": "Is a tomato a fruit or a vegetable?",
+  "category": "opinions",
+  "answerType": "choice",
+  "options": [
+   "Fruit",
+   "Vegetable",
+   "Both"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "opinio-20",
+  "text": "Which is better: sweet or savoury?",
+  "category": "opinions",
+  "answerType": "choice",
+  "options": [
+   "Sweet",
+   "Savoury",
+   "Both"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "opinio-21",
+  "text": "Which is worse: being too hot or too cold?",
+  "category": "opinions",
+  "answerType": "choice",
+  "options": [
+   "Too hot",
+   "Too cold"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "opinio-22",
+  "text": "Would they rather read the book or watch the film?",
+  "category": "opinions",
+  "answerType": "choice",
+  "options": [
+   "Read",
+   "Watch",
+   "Both"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "opinio-23",
+  "text": "How do they feel about public speaking?",
+  "category": "opinions",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-24",
+  "text": "How do they feel about big parties?",
+  "category": "opinions",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-25",
+  "text": "How much do they care about fashion?",
+  "category": "opinions",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "opinio-26",
+  "text": "What are their political views?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "opinio-27",
+  "text": "What is their view on religion or faith?",
+  "category": "opinions",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "values-01",
+  "text": "What do they value most in a friend?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-02",
+  "text": "What matters most to them in life?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-03",
+  "text": "What's a cause they care about?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-04",
+  "text": "What does a perfect day look like to them?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-05",
+  "text": "What does success mean to them?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-06",
+  "text": "What are they most proud of in themselves?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-07",
+  "text": "What do they think makes a good leader?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-08",
+  "text": "How important is honesty to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-09",
+  "text": "How important is routine to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-10",
+  "text": "How important is money to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-11",
+  "text": "How important is family to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-12",
+  "text": "How important is career to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-13",
+  "text": "How important is adventure to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-14",
+  "text": "How important is tradition to them?",
+  "category": "values",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "values-15",
+  "text": "What trait do they admire most in other people?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-16",
+  "text": "What trait do they least like in themselves?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-17",
+  "text": "What do they believe makes a relationship work?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-18",
+  "text": "What does loyalty mean to them?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-19",
+  "text": "What would they never compromise on?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-20",
+  "text": "What do they do to give back?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "values-21",
+  "text": "What's their approach to money — save or spend?",
+  "category": "values",
+  "answerType": "choice",
+  "options": [
+   "Save",
+   "Spend",
+   "Balance"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "values-22",
+  "text": "Do they believe people can change?",
+  "category": "values",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "values-23",
+  "text": "Do they believe in second chances?",
+  "category": "values",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "values-24",
+  "text": "Do they prefer a few close friends or a big circle?",
+  "category": "values",
+  "answerType": "choice",
+  "options": [
+   "Few close",
+   "Big circle",
+   "Both"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "values-25",
+  "text": "What are their religious or spiritual beliefs?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "values-26",
+  "text": "How would they describe their health and any conditions?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "values-27",
+  "text": "What are their financial situation and goals?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "values-28",
+  "text": "What is their sexual orientation?",
+  "category": "values",
+  "answerType": "short_text",
+  "sensitive": true
+ },
+ {
+  "id": "hypoth-01",
+  "text": "If they won the lottery, what's the first thing they'd buy?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-02",
+  "text": "If they could live anywhere, where would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-03",
+  "text": "If they could have dinner with anyone, who would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-04",
+  "text": "If they could have any superpower, what would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-05",
+  "text": "If they could time travel, where would they go?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-06",
+  "text": "If they could master any skill instantly, what would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-07",
+  "text": "If they had a free week with no responsibilities, what would they do?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-08",
+  "text": "If they could swap lives with someone for a day, who?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-09",
+  "text": "If they could only eat one food for a year, what?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-10",
+  "text": "If they could relive one day, which one?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-11",
+  "text": "If they could change one thing about the world, what?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-12",
+  "text": "If they were an animal, which would they be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-13",
+  "text": "If they had to pick a new career, what would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-14",
+  "text": "If they could only keep five possessions, what would they keep?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-15",
+  "text": "If they could speak any language fluently, which?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-16",
+  "text": "If they could meet their younger self, what would they say?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-17",
+  "text": "If they were stranded on an island, which three things would they want?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-18",
+  "text": "If they could visit any planet, which?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-19",
+  "text": "If they could be famous for anything, what?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-20",
+  "text": "If they had a personal assistant for a day, what would they ask for?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-21",
+  "text": "If they could erase one invention, which?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-22",
+  "text": "If they could go back to any school year, which?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-23",
+  "text": "If they opened a business, what would it be?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-24",
+  "text": "If they could be any character from a story, who?",
+  "category": "hypotheticals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-25",
+  "text": "Would they rather be able to fly or be invisible?",
+  "category": "hypotheticals",
+  "answerType": "choice",
+  "options": [
+   "Fly",
+   "Be invisible"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-26",
+  "text": "Would they rather live in the past or the future?",
+  "category": "hypotheticals",
+  "answerType": "choice",
+  "options": [
+   "Past",
+   "Future"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "hypoth-27",
+  "text": "Would they rather have unlimited money or unlimited time?",
+  "category": "hypotheticals",
+  "answerType": "choice",
+  "options": [
+   "Money",
+   "Time"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "what-01",
+  "text": "What would they do if they found a wallet on the street?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-02",
+  "text": "What would they do if they got stuck in a lift?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-03",
+  "text": "What would they do if they won a free trip?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-04",
+  "text": "What would they do if they saw a spider in their room?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-05",
+  "text": "What would they do if they were locked out of their house?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-06",
+  "text": "What would they do if they were given a surprise day off?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-07",
+  "text": "What would they do if they got a surprise party?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-08",
+  "text": "What would they do if a stranger asked for directions?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-09",
+  "text": "What would they do if they missed their flight?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-10",
+  "text": "What would they do if their phone died during a night out?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-11",
+  "text": "What would they do if they got lost in a new city?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-12",
+  "text": "What would they do if they got a puppy tomorrow?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-13",
+  "text": "What would they do on their ideal date night?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-14",
+  "text": "What would they do if they got a big promotion?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-15",
+  "text": "What would they do if their best friend moved away?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-16",
+  "text": "What would they do if they saw a friend being rude to a waiter?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-17",
+  "text": "What would they do if they had to give a speech tomorrow?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-18",
+  "text": "What would they do if they got a free ticket to any event?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-19",
+  "text": "What would they do if the power went out for a day?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-20",
+  "text": "What would they do if they found out a surprise was planned for them?",
+  "category": "what would they do",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "what-21",
+  "text": "Would they speak up if a meal arrived wrong?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-22",
+  "text": "Would they stay to the end of a bad film?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-23",
+  "text": "Would they go to a concert alone?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-24",
+  "text": "Would they try skydiving?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-25",
+  "text": "Would they confront someone who cut in a queue?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-26",
+  "text": "Would they pick up a call from an unknown number?",
+  "category": "what would they do",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "what-27",
+  "text": "Would they take the stairs or the lift?",
+  "category": "what would they do",
+  "answerType": "choice",
+  "options": [
+   "Stairs",
+   "Lift"
+  ],
+  "sensitive": false
+ },
+ {
+  "id": "pet-01",
+  "text": "What's their biggest pet peeve?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-02",
+  "text": "What noise annoys them the most?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-03",
+  "text": "What do they hate about public transport?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-04",
+  "text": "What's something people do that drives them mad?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-05",
+  "text": "What do they hate in a restaurant?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-06",
+  "text": "What do they hate about the weather?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-07",
+  "text": "What do they dislike about shopping?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-08",
+  "text": "What's their pet peeve about phones?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-09",
+  "text": "What's their pet peeve about driving?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-10",
+  "text": "What's their pet peeve about texting?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-11",
+  "text": "What bugs them about group chats?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-12",
+  "text": "What bugs them about being late?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-13",
+  "text": "What do they hate doing around the house?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-14",
+  "text": "What's a food texture they can't stand?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-15",
+  "text": "What's the worst kind of small talk for them?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-16",
+  "text": "What do they dislike about meetings or classes?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-17",
+  "text": "What's a smell they can't stand?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-18",
+  "text": "What's a phrase they wish people would stop saying?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-19",
+  "text": "What annoys them about queues?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-20",
+  "text": "What do they dislike about social media?",
+  "category": "pet peeves",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "pet-21",
+  "text": "Does loud chewing bother them?",
+  "category": "pet peeves",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "pet-22",
+  "text": "Do they hate being surprised?",
+  "category": "pet peeves",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "pet-23",
+  "text": "Do they hate being interrupted?",
+  "category": "pet peeves",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "pet-24",
+  "text": "Do they dislike phone calls?",
+  "category": "pet peeves",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "pet-25",
+  "text": "Do they hate cold showers?",
+  "category": "pet peeves",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "pet-26",
+  "text": "How much does clutter bother them?",
+  "category": "pet peeves",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "pet-27",
+  "text": "How much do spoilers bother them?",
+  "category": "pet peeves",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-01",
+  "text": "What's their dream job?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-02",
+  "text": "What's their biggest goal this year?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-03",
+  "text": "Where do they want to be in five years?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-04",
+  "text": "What's on their bucket list?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-05",
+  "text": "What's a place they dream of visiting?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-06",
+  "text": "What's a skill they want to learn?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-07",
+  "text": "What would they build or create if they had the time?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-08",
+  "text": "What's a book they want to write or read?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-09",
+  "text": "What's a dream they've put on hold?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-10",
+  "text": "What's their dream home like?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-11",
+  "text": "What would they do if money was no object?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-12",
+  "text": "What's a fear they want to overcome?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-13",
+  "text": "What do they want to be remembered for?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-14",
+  "text": "What's a hobby they want to pick up?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-15",
+  "text": "What's their dream holiday?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-16",
+  "text": "What's a personal milestone they're working towards?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-17",
+  "text": "What's a project they've been meaning to start?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-18",
+  "text": "What would they study if they went back to school?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-19",
+  "text": "Which country would they like to live in?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-20",
+  "text": "What event would they love to attend?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-21",
+  "text": "What's their dream car or gadget?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-22",
+  "text": "What do they hope their friends say about them?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-23",
+  "text": "What do they want to learn about themselves?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-24",
+  "text": "What would they do with a whole year off?",
+  "category": "dreams/goals",
+  "answerType": "short_text",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-25",
+  "text": "Do they want to travel more?",
+  "category": "dreams/goals",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-26",
+  "text": "Do they want to start a business?",
+  "category": "dreams/goals",
+  "answerType": "yes_no",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-27",
+  "text": "How optimistic are they about the future?",
+  "category": "dreams/goals",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-28",
+  "text": "How close are they to their biggest goal?",
+  "category": "dreams/goals",
+  "answerType": "scale",
+  "sensitive": false
+ },
+ {
+  "id": "dreams-29",
+  "text": "Do they want to move to a new city?",
+  "category": "dreams/goals",
+  "answerType": "yes_no",
+  "sensitive": false
+ }
+]

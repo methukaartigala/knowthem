@@ -57,6 +57,8 @@ export const DEFAULT_SETTINGS: Settings = {
 export interface DailyLog {
   id: string // `daily-${date}`
   date: string // YYYY-MM-DD
+  /** The questions picked for this day, kept so the list stays stable when the app is reopened. */
+  planned: { friendId: string; questionId: string }[]
   entries: { friendId: string; questionId: string; result: 'answered' | 'skipped' | 'dont_know' }[]
 }
 
