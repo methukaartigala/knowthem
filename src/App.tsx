@@ -8,7 +8,11 @@ import { Setup } from './features/vault/Setup'
 import { SignIn } from './features/vault/SignIn'
 import { Unlock } from './features/vault/Unlock'
 import { useSession } from './store/session'
-import { Home } from './Home'
+import { FriendDetail } from './features/friends/FriendDetail'
+import { FriendForm } from './features/friends/FriendForm'
+import { FriendList } from './features/friends/FriendList'
+import { Today } from './features/questions/Today'
+import { Settings } from './features/settings/Settings'
 
 export function App() {
   if (!isFirebaseConfigured) return <ConfigMissing keys={missingConfigKeys} />
@@ -42,7 +46,13 @@ function ConfiguredApp() {
         <BrowserRouter>
           <Routes>
             <Route element={<Shell />}>
-              <Route path="*" element={<Home />} />
+              <Route index element={<FriendList />} />
+              <Route path="friends/new" element={<FriendForm />} />
+              <Route path="friends/:id" element={<FriendDetail />} />
+              <Route path="friends/:id/edit" element={<FriendForm />} />
+              <Route path="today" element={<Today />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="*" element={<FriendList />} />
             </Route>
           </Routes>
         </BrowserRouter>
