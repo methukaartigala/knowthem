@@ -7,6 +7,7 @@
 
 ## Done
 - [x] Step 1: scaffold (Vite, React, strict TS, Tailwind, PWA, Vitest, ESLint), config-missing screen.
+- [x] Step 2: src/crypto (PBKDF2 600k + AES-GCM, DEK wrap by passphrase and recovery key, record encryption with id/type bound as AAD) + unit tests.
 
 ## Left
 See CLAUDE.md §6 Phase 1.
