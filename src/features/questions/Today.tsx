@@ -12,11 +12,11 @@ import { AnswerForm } from './AnswerForm'
 export function Today() {
   const { friends, answers, dailyLogs, settings, put } = useData()
   const date = today()
-  const log = dailyLogs.find((l) => l.id === `daily-${date}`)
+  const log = dailyLogs.find((l) => l.date === date)
   const planning = useRef(false)
 
   const plan = async () => {
-    const base: DailyLog = log ?? { id: `daily-${date}`, date, planned: [], entries: [] }
+    const base: DailyLog = log ?? { id: crypto.randomUUID(), date, planned: [], entries: [] }
     const picked = pickDailyQuestions({
       friends, answers, logs: dailyLogs, count: settings.dailyQuestionCount, date, alreadyPlanned: base.planned,
     })

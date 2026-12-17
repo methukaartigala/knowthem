@@ -55,7 +55,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 /** What I did with each daily question on a given day (so skips and "don't know" are remembered). */
 export interface DailyLog {
-  id: string // `daily-${date}`
+  id: string // random UUID — record ids are plaintext on the server, so they must not contain the date
   date: string // YYYY-MM-DD
   /** The questions picked for this day, kept so the list stays stable when the app is reopened. */
   planned: { friendId: string; questionId: string }[]
