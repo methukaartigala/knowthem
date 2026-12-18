@@ -176,3 +176,20 @@ it("the friend's profile lists their quizzes and deleting the friend deletes the
   expect(useData.getState().quizzes).toHaveLength(0)
   expect(quizRepo.deleteQuiz).toHaveBeenCalledWith(expect.anything(), 'quiz-1')
 })
+
+it('"Check for answers" brings in what the friend sent and says so', async () => {
+  await seedQuiz()
+  const { generateQuizKey, encryptQuizResponse } = await import('../../crypto')
+  const k = await generateQuizKey()
+  await useData.getState().put('quiz', { ...useData.getState().quizzes[0]!, key: k.encoded })
+  vi.mocked(quizRepo.listResponses).mockResolvedValue([
+    { id: 'anon1', createdAt: 1, ...(await encryptQuizResponse(k.key, 'quiz-1', 'anon1', { v: 1, answers: [{ questionId: 'favour-01', value: 'Spirited Away' }, { questionId: 'favour-02', value: 'Lost' }] })) },
+  ])
+  renderDetail()
+  expect(screen.getByText("Kasun hasn't answered yet.")).toBeInTheDocument()
+  await userEvent.click(screen.getByText('Check for answers'))
+  expect(await screen.findByText('Got 2 new answers from Kasun.')).toBeInTheDocument()
+  expect(screen.getByText('Kasun answered 2 of 5 questions.')).toBeInTheDocument()
+  await userEvent.click(screen.getByText('Check for answers'))
+  expect(await screen.findByText('No new answers yet.')).toBeInTheDocument()
+})

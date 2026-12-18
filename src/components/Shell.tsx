@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import { importQuizResponses } from '../features/quiz/importResponses'
 import { useData } from '../store/data'
 import { TabBar } from './TabBar'
 import { useAutoLock } from './useAutoLock'
@@ -18,8 +19,12 @@ export function Shell() {
   }, [settings.theme])
 
   useEffect(() => {
-    window.addEventListener('online', resync)
-    return () => window.removeEventListener('online', resync)
+    // New quiz answers are picked up when the app opens and when the connection comes back. Offline just means later.
+    const check = () => { void importQuizResponses().catch(() => {}) }
+    const back = () => { void resync(); check() }
+    check()
+    window.addEventListener('online', back)
+    return () => window.removeEventListener('online', back)
   }, [resync])
 
   const withTabs = tabRoutes.has(pathname)

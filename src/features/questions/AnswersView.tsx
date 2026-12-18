@@ -10,7 +10,9 @@ export function AnswersView({ friendId }: { friendId: string }) {
   const answers = useData((s) => s.answers)
   const { put, remove } = useData()
   const [editing, setEditing] = useState<string | null>(null)
-  const mine = answers.filter((a) => a.friendId === friendId && questionById.has(a.questionId))
+  // What the friend said themselves replaces my earlier answer or guess here (the comparison view keeps both).
+  const theirs = new Set(answers.filter((a) => a.friendId === friendId && a.source === 'quiz').map((a) => a.questionId))
+  const mine = answers.filter((a) => a.friendId === friendId && questionById.has(a.questionId) && (a.source === 'quiz' || !theirs.has(a.questionId)))
 
   if (!mine.length) return <p className="py-4 text-center text-ink-muted">No answers yet. Answer today's questions to start building a picture.</p>
 

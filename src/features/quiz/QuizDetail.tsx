@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Check, Copy, Share2, ShieldCheck } from 'lucide-react'
 import { Button, Card, Chip, ErrorText, Notice, Page, Screen, TopBar, type Tone } from '../../components/ui'
 import { questionById } from '../../lib/questions'
+import { importQuizResponses } from './importResponses'
 import { useData } from '../../store/data'
 import { closeQuizNow, daysLeft, deleteQuizEverywhere, firstName, quizLink, quizStatus } from './service'
 
@@ -13,6 +14,8 @@ export function QuizDetail() {
   const nav = useNavigate()
   const quiz = useData((s) => s.quizzes.find((q) => q.id === quizId))
   const friend = useData((s) => s.friends.find((f) => f.id === quiz?.friendId))
+  const answers = useData((s) => s.answers)
+  const [checkMsg, setCheckMsg] = useState('')
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -33,6 +36,17 @@ export function QuizDetail() {
     } catch {
       setError('Could not copy. Press and hold the link to copy it.')
     }
+  }
+
+  const asked = quiz.questionIds.filter((id) => questionById.has(id))
+  const got = answers.filter((a) => a.friendId === quiz.friendId && a.source === 'quiz' && asked.includes(a.questionId)).length
+
+  async function check() {
+    setCheckMsg('')
+    await run(async () => {
+      const r = await importQuizResponses()
+      setCheckMsg(r.answers ? `Got ${r.answers} new answer${r.answers === 1 ? '' : 's'} from ${first}.` : 'No new answers yet.')
+    }, "Couldn't check. Are you online?")
   }
 
   async function run(fn: () => Promise<void>, failMsg: string) {
@@ -72,6 +86,17 @@ export function QuizDetail() {
           {' '}Answers already sent are still yours.
         </Notice>
       )}
+
+      <Card className="mt-4">
+        <h2 className="text-heading">Answers</h2>
+        <p className="mt-1 text-body">
+          {quiz.importedResponseIds.length === 0 ? `${first} hasn't answered yet.` : `${first} answered ${got} of ${asked.length} questions.`}
+        </p>
+        <div className="mt-3">
+          <Button variant="secondary" size="sm" disabled={busy} onClick={check}>Check for answers</Button>
+        </div>
+        {checkMsg && <p role="status" className="mt-2 text-label text-sage">{checkMsg}</p>}
+      </Card>
 
       <Notice tone="sage" icon={<ShieldCheck size={20} />} className="mt-4">
         The part of the link after the # is the key to the quiz. It never reaches our server, and the server only stores scrambled data.

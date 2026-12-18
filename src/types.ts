@@ -91,6 +91,8 @@ export interface Quiz {
   closed: boolean
   /** Response ids already turned into answers, so a response is imported once. */
   importedResponseIds: string[]
+  /** Set once I have looked for answers after it was closed or expired, so it need not be checked again. */
+  checkedAfterEnd?: boolean
 }
 
 export type Outcome = 'right' | 'partly' | 'wrong'
