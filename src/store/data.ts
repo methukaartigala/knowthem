@@ -2,10 +2,12 @@
 import { create } from 'zustand'
 import { type EncryptedRecord, decryptRecord, encryptRecord } from '../crypto'
 import * as repo from '../firebase/repo'
-import { type Answer, type DailyLog, DEFAULT_SETTINGS, type Friend, type Memory, type RecordType, type Settings } from '../types'
+import {
+  type Answer, type Comparison, type DailyLog, DEFAULT_SETTINGS, type Friend, type Memory, type Quiz, type RecordType, type Settings,
+} from '../types'
 import { localdb } from './localdb'
 
-type Payload = Friend | Memory | Answer | Settings | DailyLog
+type Payload = Friend | Memory | Answer | Settings | DailyLog | Quiz | Comparison
 
 interface DataState {
   ready: boolean
@@ -13,6 +15,8 @@ interface DataState {
   memories: Memory[]
   answers: Answer[]
   dailyLogs: DailyLog[]
+  quizzes: Quiz[]
+  comparisons: Comparison[]
   settings: Settings
   undecryptable: number
   syncError: string | null
@@ -32,6 +36,8 @@ const empty = {
   memories: [] as Memory[],
   answers: [] as Answer[],
   dailyLogs: [] as DailyLog[],
+  quizzes: [] as Quiz[],
+  comparisons: [] as Comparison[],
   settings: DEFAULT_SETTINGS,
   undecryptable: 0,
   syncError: null as string | null,
@@ -79,6 +85,8 @@ export const useData = create<DataState>((set, get) => ({
       memories: by<Memory>('memory'),
       answers: by<Answer>('answer'),
       dailyLogs: by<DailyLog>('dailyLog'),
+      quizzes: by<Quiz>('quiz'),
+      comparisons: by<Comparison>('comparison'),
       settings: { ...DEFAULT_SETTINGS, ...(by<Settings>('settings')[0] ?? {}) },
     })
   },
@@ -121,6 +129,8 @@ export const useData = create<DataState>((set, get) => ({
         case 'memory': return { memories: upsert(s.memories, item as Memory) }
         case 'answer': return { answers: upsert(s.answers, item as Answer) }
         case 'dailyLog': return { dailyLogs: upsert(s.dailyLogs, item as DailyLog) }
+        case 'quiz': return { quizzes: upsert(s.quizzes, item as Quiz) }
+        case 'comparison': return { comparisons: upsert(s.comparisons, item as Comparison) }
         case 'settings': return { settings: item as Settings }
       }
     })
@@ -142,6 +152,8 @@ export const useData = create<DataState>((set, get) => ({
       memories: type === 'memory' ? s.memories.filter((x) => x.id !== id) : s.memories,
       answers: type === 'answer' ? s.answers.filter((x) => x.id !== id) : s.answers,
       dailyLogs: type === 'dailyLog' ? s.dailyLogs.filter((x) => x.id !== id) : s.dailyLogs,
+      quizzes: type === 'quiz' ? s.quizzes.filter((x) => x.id !== id) : s.quizzes,
+      comparisons: type === 'comparison' ? s.comparisons.filter((x) => x.id !== id) : s.comparisons,
     }))
     try {
       await repo.deleteRecord(uid, id)
@@ -152,7 +164,9 @@ export const useData = create<DataState>((set, get) => ({
   },
 
   async removeFriend(id) {
-    const { memories, answers, remove } = get()
+    const { memories, answers, quizzes, comparisons, remove } = get()
+    for (const c of comparisons.filter((c) => c.friendId === id)) await remove('comparison', c.id)
+    for (const q of quizzes.filter((q) => q.friendId === id)) await remove('quiz', q.id)
     for (const m of memories.filter((m) => m.friendId === id)) await remove('memory', m.id)
     for (const a of answers.filter((a) => a.friendId === id)) await remove('answer', a.id)
     await remove('friend', id)

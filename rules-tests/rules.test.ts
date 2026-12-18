@@ -1,7 +1,9 @@
 // Exercises the app's real Firestore code (src/firebase/repo.ts) and real encrypted payloads
 // against firestore.rules in the emulator. Started by `npm run test:rules` (no login, demo project).
 import { deleteApp, initializeApp, type FirebaseApp } from 'firebase/app'
-import { type Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, setDoc } from 'firebase/firestore'
+import {
+  type Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, query, setDoc, updateDoc, where,
+} from 'firebase/firestore'
 import { createVault, encryptRecord } from '../src/crypto'
 
 let active: Firestore
@@ -75,11 +77,10 @@ describe('everyone else is denied', () => {
     }
   })
 
-  it('everything outside users/{uid} is closed (quizzes come in Phase 2)', async () => {
-    await denied(getDocs(collection(alice, 'quizzes')))
-    await denied(setDoc(doc(alice, 'quizzes/q1'), { ownerUid: 'alice' }))
+  it('everything else outside users/{uid} and quizzes is closed', async () => {
     await denied(setDoc(doc(alice, 'users/alice'), { name: 'x' }))
     await denied(getDoc(doc(alice, 'users/alice/other/x')))
+    await denied(setDoc(doc(alice, 'other/x'), { a: 1 }))
   })
 })
 
@@ -102,5 +103,135 @@ describe('shape checks reject anything that is not ciphertext', () => {
     await denied(setDoc(doc(alice, 'users/alice/vault/meta'), { ...meta, passphrase: 'leak' }))
     await denied(setDoc(doc(alice, 'users/alice/vault/meta'), { ...meta, iterations: 1000 }))
     await denied(setDoc(doc(alice, 'users/alice/vault/meta'), { ...meta, wrappedDekPass: { ...meta.wrappedDekPass, x: 1 } }))
+  })
+})
+
+// ── Phase 2: quizzes ────────────────────────────────────────────────────────────────────────────────────────────
+describe('quizzes (CLAUDE.md §8)', () => {
+  const DAY = 86_400_000
+  const quiz = (over: object = {}) => ({
+    ownerUid: 'alice', iv: 'A'.repeat(16), ciphertext: 'abc', createdAt: Date.now(), expiresAt: Date.now() + 14 * DAY, open: true, ...over,
+  })
+  const resp = (over: object = {}) => ({ iv: 'B'.repeat(16), ciphertext: 'xyz', createdAt: Date.now(), ...over })
+  // The real anonymous token has sign_in_provider "anonymous"; Google users have "google.com".
+  let alice2: Firestore, carol: Firestore, dave: Firestore
+  beforeAll(() => {
+    const mk = (uid: string, provider: 'google.com' | 'anonymous') => {
+      const app = initializeApp({ projectId: PROJECT, apiKey: 'fake' }, `q-${uid}-${apps.length}`)
+      apps.push(app)
+      const db = getFirestore(app)
+      connectFirestoreEmulator(db, host!, Number(port), { mockUserToken: { user_id: uid, firebase: { sign_in_provider: provider } } })
+      return db
+    }
+    alice2 = mk('alice', 'google.com'); carol = mk('carol', 'anonymous'); dave = mk('dave', 'anonymous')
+  })
+  const makeQuiz = (body = quiz()) => setDoc(doc(alice2, 'quizzes/q1'), body)
+  const answer = (db: Firestore, uid: string, body: object = resp()) => setDoc(doc(db, `quizzes/q1/responses/${uid}`), body)
+
+  it('the owner can create, read, list, close and delete a quiz', async () => {
+    await makeQuiz()
+    expect((await getDoc(doc(alice2, 'quizzes/q1'))).exists()).toBe(true)
+    const mine = await getDocs(query(collection(alice2, 'quizzes'), where('ownerUid', '==', 'alice')))
+    expect(mine.size).toBe(1)
+    await updateDoc(doc(alice2, 'quizzes/q1'), { open: false })
+    await deleteDoc(doc(alice2, 'quizzes/q1'))
+  })
+
+  it('anonymous users cannot create quizzes; nobody can create one for someone else', async () => {
+    await denied(setDoc(doc(carol, 'quizzes/q1'), quiz({ ownerUid: 'carol' })))
+    await denied(makeQuiz(quiz({ ownerUid: 'bob' })))
+    await denied(setDoc(doc(anon, 'quizzes/q1'), quiz()))
+  })
+
+  it.each([
+    ['a plaintext field', { title: 'Kasun quiz' }],
+    ['a wrong-length IV', { iv: 'short' }],
+    ['ciphertext over 900 KB', { ciphertext: 'A'.repeat(900_001) }],
+    ['already closed', { open: false }],
+    ['already expired', { expiresAt: Date.now() - 1000 }],
+    ['an expiry over 31 days away', { expiresAt: Date.now() + 40 * DAY }],
+    ['a non-number expiry', { expiresAt: 'tomorrow' }],
+  ])('rejects a quiz with %s', async (_, over) => { await denied(makeQuiz(quiz(over))) })
+
+  it('a signed-in anonymous user can read one open quiz by id, but not list quizzes', async () => {
+    await makeQuiz()
+    expect((await getDoc(doc(carol, 'quizzes/q1'))).data()?.ciphertext).toBe('abc')
+    await denied(getDocs(collection(carol, 'quizzes')))
+    await denied(getDocs(query(collection(carol, 'quizzes'), where('ownerUid', '==', 'alice'))))
+    await denied(getDoc(doc(anon, 'quizzes/q1')))
+  })
+
+  it('a closed or expired quiz cannot be read by others, but the owner still can', async () => {
+    await makeQuiz()
+    await updateDoc(doc(alice2, 'quizzes/q1'), { open: false })
+    await denied(getDoc(doc(carol, 'quizzes/q1')))
+    expect((await getDoc(doc(alice2, 'quizzes/q1'))).exists()).toBe(true)
+    await setDoc(doc(alice2, 'quizzes/q2'), quiz())
+    await updateDoc(doc(alice2, 'quizzes/q2'), { expiresAt: Date.now() + 1500 })
+    await new Promise((r) => setTimeout(r, 2200))
+    // A user who has not read it before (a client that already read it may serve its own cached copy).
+    await denied(getDoc(doc(dave, 'quizzes/q2')))
+    expect((await getDoc(doc(alice2, 'quizzes/q2'))).exists()).toBe(true)
+  })
+
+  it('only the owner can change a quiz, and only its open flag or expiry', async () => {
+    await makeQuiz()
+    await denied(updateDoc(doc(carol, 'quizzes/q1'), { open: false }))
+    await denied(deleteDoc(doc(carol, 'quizzes/q1')))
+    await denied(updateDoc(doc(alice2, 'quizzes/q1'), { ciphertext: 'swapped' }))
+    await denied(updateDoc(doc(alice2, 'quizzes/q1'), { ownerUid: 'carol' }))
+    await denied(updateDoc(doc(alice2, 'quizzes/q1'), { open: 'yes' }))
+    await denied(updateDoc(doc(alice2, 'quizzes/q1'), { expiresAt: Date.now() + 90 * DAY }))
+    await updateDoc(doc(alice2, 'quizzes/q1'), { expiresAt: Date.now() + 20 * DAY })
+  })
+
+  it('a friend can answer once while the quiz is open (the response id must be their own uid)', async () => {
+    await makeQuiz()
+    await answer(carol, 'carol')
+    await denied(answer(carol, 'carol', resp({ ciphertext: 'again' }))) // second write = update
+    await denied(updateDoc(doc(carol, 'quizzes/q1/responses/carol'), { ciphertext: 'edit' }))
+    await denied(answer(dave, 'carol')) // someone else's id
+    await denied(answer(anon, 'anon'))
+    await answer(dave, 'dave') // a different friend can still answer
+  })
+
+  it.each([
+    ['a plaintext field', { name: 'Kasun' }],
+    ['a wrong-length IV', { iv: 'nope' }],
+    ['ciphertext over 900 KB', { ciphertext: 'A'.repeat(900_001) }],
+  ])('rejects a response with %s', async (_, over) => {
+    await makeQuiz()
+    await denied(answer(carol, 'carol', { ...resp(), ...over }))
+  })
+
+  it('rejects a response with a missing field', async () => {
+    await makeQuiz()
+    await denied(answer(carol, 'carol', { iv: 'B'.repeat(16), ciphertext: 'x' }))
+  })
+
+  it('nobody can answer a closed or missing quiz', async () => {
+    await denied(answer(carol, 'carol')) // no quiz yet
+    await makeQuiz()
+    await updateDoc(doc(alice2, 'quizzes/q1'), { open: false })
+    await denied(answer(carol, 'carol'))
+  })
+
+  it('only the quiz owner can read or delete responses; the friend cannot read their own back', async () => {
+    await makeQuiz()
+    await answer(carol, 'carol')
+    expect((await getDocs(collection(alice2, 'quizzes/q1/responses'))).size).toBe(1)
+    await denied(getDocs(collection(carol, 'quizzes/q1/responses')))
+    await denied(getDoc(doc(carol, 'quizzes/q1/responses/carol')))
+    await denied(getDocs(collection(dave, 'quizzes/q1/responses')))
+    await denied(deleteDoc(doc(carol, 'quizzes/q1/responses/carol')))
+    await deleteDoc(doc(alice2, 'quizzes/q1/responses/carol'))
+  })
+
+  it("another real user cannot read or delete someone else's responses or quiz", async () => {
+    await makeQuiz()
+    await answer(carol, 'carol')
+    await denied(getDocs(collection(bob, 'quizzes/q1/responses')))
+    await denied(deleteDoc(doc(bob, 'quizzes/q1')))
+    await denied(getDoc(doc(bob, 'quizzes/q1/responses/carol')))
   })
 })

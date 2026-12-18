@@ -1,11 +1,26 @@
 rules_version = '2';
 
-// Phase 1: owner-only ciphertext storage. Quiz rules (CLAUDE.md §8) are added in Phase 2.
+// Everything stored here is ciphertext (CLAUDE.md §1, §3). Phase 1: owner-only vault and records.
+// Phase 2: quizzes and their responses (CLAUDE.md §8). Quiz keys never reach the server (they live in the share
+// link's #fragment and in the owner's encrypted vault), so even quiz documents are unreadable here.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Quiz takers are anonymous users; only a real (Google) account may own and create quizzes.
+    function isRealUser() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function quizPath(quizId) {
+      return /databases/$(database)/documents/quizzes/$(quizId);
+    }
+
+    function isQuizLive(quiz) {
+      return quiz.open == true && quiz.expiresAt > request.time.toMillis();
     }
 
     match /users/{uid}/vault/meta {
@@ -28,6 +43,45 @@ service cloud.firestore {
         && request.resource.data.ciphertext is string && request.resource.data.ciphertext.size() < 900000
         && request.resource.data.updatedAt is number
         && request.resource.data.version is int;
+    }
+
+    // A quiz: encrypted with the quiz key. Anyone signed in (including anonymous) can read one by id while it is open
+    // and not expired; only the owner can list, change or delete.
+    match /quizzes/{quizId} {
+      allow get: if request.auth != null
+        && (resource.data.ownerUid == request.auth.uid || isQuizLive(resource.data));
+      allow list: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+      allow create: if isRealUser()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'iv', 'ciphertext', 'createdAt', 'expiresAt', 'open'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.iv is string && request.resource.data.iv.size() == 16
+        && request.resource.data.ciphertext is string && request.resource.data.ciphertext.size() < 900000
+        && request.resource.data.createdAt is number
+        && request.resource.data.expiresAt is number
+        && request.resource.data.expiresAt > request.time.toMillis()
+        && request.resource.data.expiresAt <= request.time.toMillis() + 31 * 24 * 60 * 60 * 1000
+        && request.resource.data.open == true;
+      // The owner may only close the quiz or change its expiry. The ciphertext can never be swapped.
+      allow update: if isRealUser() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'expiresAt'])
+        && request.resource.data.open is bool
+        && request.resource.data.expiresAt is number
+        && request.resource.data.expiresAt <= request.time.toMillis() + 31 * 24 * 60 * 60 * 1000;
+      allow delete: if isRealUser() && resource.data.ownerUid == request.auth.uid;
+
+      // A friend's answers: written once (the document id is their own anonymous uid, so a second write would be an
+      // update, which is never allowed), and only while the quiz is open. Only the quiz owner can read or delete them.
+      match /responses/{responseId} {
+        allow create: if request.auth != null
+          && responseId == request.auth.uid
+          && isQuizLive(get(quizPath(quizId)).data)
+          && request.resource.data.keys().hasOnly(['iv', 'ciphertext', 'createdAt'])
+          && request.resource.data.iv is string && request.resource.data.iv.size() == 16
+          && request.resource.data.ciphertext is string && request.resource.data.ciphertext.size() < 900000
+          && request.resource.data.createdAt is number;
+        allow read, delete: if isRealUser() && get(quizPath(quizId)).data.ownerUid == request.auth.uid;
+        allow update: if false;
+      }
     }
 
     match /{document=**} {

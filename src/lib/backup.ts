@@ -26,7 +26,7 @@ export function parseExport(text: string): ExportFile {
   return x as ExportFile
 }
 
-const importable: RecordType[] = ['friend', 'memory', 'answer', 'dailyLog']
+const importable: RecordType[] = ['friend', 'memory', 'answer', 'dailyLog', 'quiz', 'comparison']
 
 /** Unlock the export with the passphrase (or recovery key) of the vault it came from, and decrypt its records. */
 export async function decryptExport(file: ExportFile, secret: string, kind: 'passphrase' | 'recovery' = 'passphrase') {
