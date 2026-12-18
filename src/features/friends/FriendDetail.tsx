@@ -3,8 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronRight, Send } from 'lucide-react'
 import { Avatar } from '../../components/Avatar'
 import { Button, Chip, Page, ProgressTrack, Screen, Segmented, TopBar } from '../../components/ui'
+import { Explainer } from '../score/Explainer'
 import { formatBirthday, nextBirthday, parseBirthday } from '../../lib/dates'
-import { categoryCoverage, coverage } from '../../lib/knowledge'
+import { MIN_CHECKED, categoryCoverage, knowledge } from '../../lib/knowledge'
 import { daysLeft, quizStatus } from '../quiz/service'
 import { useData } from '../../store/data'
 import { MemoryList } from '../memories/MemoryList'
@@ -19,12 +20,14 @@ export function FriendDetail() {
   const nav = useNavigate()
   const friend = useData((s) => s.friends.find((f) => f.id === id))
   const answers = useData((s) => s.answers)
+  const comparisons = useData((s) => s.comparisons)
   const quizzes = useData((s) => s.quizzes)
   const removeFriend = useData((s) => s.removeFriend)
   const [tab, setTab] = useState<Tab>('answers')
 
   if (!friend) return <Page title="Not found"><Link to="/" className="text-label text-primary-dark">Back to friends</Link></Page>
-  const cov = coverage(friend.id, answers)
+  const k = knowledge(friend.id, answers, comparisons)
+  const cov = k.coverage
   const first = friend.name.trim().split(/\s+/)[0] ?? friend.name
   // Top 4 categories by number of answers, so the bars show what I actually know.
   const cats = categoryCoverage(friend.id, answers)
@@ -63,10 +66,20 @@ export function FriendDetail() {
       </div>
 
       <section className="mt-4.5 rounded-md bg-surface p-4 shadow-card" aria-labelledby="known-title">
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="known-title" className="text-heading">How well you know {first}</h2>
-          <span className="font-serif text-title text-primary">{Math.round(cov.ratio * 100)}%</span>
+        <h2 id="known-title" className="text-heading">How well you know {first}</h2>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <div>
+            <p className="font-serif text-title text-primary" data-testid="accuracy">{k.accuracy === null ? '–' : `${Math.round(k.accuracy * 100)}%`}</p>
+            <p className="text-caption text-ink-muted">
+              {k.accuracy === null ? `Guess accuracy · ${k.checked} of ${MIN_CHECKED} guesses checked` : `Guess accuracy · ${k.checked} checked`}
+            </p>
+          </div>
+          <div>
+            <p className="font-serif text-title text-ink" data-testid="coverage">{cov.categoriesCovered}/{cov.categoriesTotal}</p>
+            <p className="text-caption text-ink-muted">Categories covered</p>
+          </div>
         </div>
+        {k.pending > 0 && <p className="mt-2 text-caption text-primary-dark">{k.pending} comparison{k.pending === 1 ? '' : 's'} waiting for you to mark.</p>}
         {cats.length > 0 && (
           <div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-2.5">
             {cats.map((c, i) => (
@@ -77,10 +90,10 @@ export function FriendDetail() {
             ))}
           </div>
         )}
-        <p className="mt-3 text-caption text-ink-faint">
-          {cov.answered} answers across {cov.categoriesCovered} of {cov.categoriesTotal} categories. The % is how many
-          categories have at least one answer; bars show answers per category.
-        </p>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-caption text-primary-dark">How is this worked out?</summary>
+          <Explainer className="mt-2" />
+        </details>
       </section>
 
       <section aria-label="Quizzes" className="mt-3 space-y-2">

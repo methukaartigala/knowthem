@@ -28,7 +28,7 @@ export function Button({
         variant === 'ghost' && 'border-[1.5px] border-border bg-transparent text-ink',
         variant === 'google' && 'border-[1.5px] border-border bg-surface text-ink',
         variant === 'danger' && 'bg-primary-dark text-on-primary',
-        variant === 'link' && 'min-h-11 px-1 text-label text-primary-dark',
+        variant === 'link' && 'min-h-11 px-1 text-label whitespace-nowrap text-primary-dark',
         className,
       )}
     >
@@ -97,7 +97,7 @@ export const Chip = ({ tone = 'neutral', children, className }: { tone?: Tone; c
 )
 
 /** A tappable chip for single-choice pickers. Unselected: white with a border; selected: sage. */
-export function ChoiceChip({ selected, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { selected: boolean }) {
+export function ChoiceChip({ selected, children, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { selected: boolean }) {
   return (
     <button
       type="button"
@@ -107,6 +107,7 @@ export function ChoiceChip({ selected, children, ...p }: ButtonHTMLAttributes<HT
       className={cx(
         'press rounded-pill border-[1.5px] px-3.5 py-2 text-label',
         selected ? 'border-sage bg-sage text-white' : 'border-border bg-surface text-ink-muted',
+        className,
       )}
     >
       {children}

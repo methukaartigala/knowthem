@@ -109,3 +109,17 @@ it('friend page groups answers, flags old ones and deletes a friend with their d
   expect(useData.getState().answers).toHaveLength(0)
   expect(within(document.body).queryByText('Old answer')).not.toBeInTheDocument()
 })
+
+it('profile: shows guess accuracy and category coverage as two separate numbers', async () => {
+  const { put } = useData.getState()
+  await put('friend', { id: 'f1', name: 'Alex Example', customFields: [], createdAt: 0 })
+  await put('answer', { id: 'a1', friendId: 'f1', questionId: 'favour-01', value: 'x', source: 'quiz', confidence: 5, recordedAt: 1, lastConfirmedAt: 1 })
+  const mk = (n: number, outcome: 'right' | 'wrong') => ({ id: `c${n}`, friendId: 'f1', questionId: 'favour-01', quizId: 'z', quizAnswerId: 'a1', myValue: 'a', mySource: 'my_guess' as const, myConfidence: 3 as const, theirValue: 'b', outcome, auto: true, createdAt: 1 })
+  app('/friends/f1')
+  expect(screen.getByTestId('accuracy')).toHaveTextContent('–')
+  expect(screen.getByText('Guess accuracy · 0 of 3 guesses checked')).toBeInTheDocument()
+  await put('comparison', mk(1, 'right')); await put('comparison', mk(2, 'right')); await put('comparison', mk(3, 'wrong'))
+  await waitFor(() => expect(screen.getByTestId('accuracy')).toHaveTextContent('67%'))
+  expect(screen.getByTestId('coverage')).toHaveTextContent('1/11')
+  expect(screen.getByText('How is this worked out?')).toBeInTheDocument()
+})

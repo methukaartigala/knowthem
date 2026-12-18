@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, Lock, Search, X } from 'lucide-react'
+import { ChevronRight, Lock, Search, Trophy, X } from 'lucide-react'
 import { FriendCard } from '../../components/FriendCard'
 import { Card, Input, cx } from '../../components/ui'
 import { dailyProgress } from '../../lib/daily'
 import { nextBirthday, today } from '../../lib/dates'
-import { coverage } from '../../lib/knowledge'
+import { MIN_CHECKED, rankFriends } from '../../lib/knowledge'
 import { useData } from '../../store/data'
 import { useSession } from '../../store/session'
 import { Birthdays } from './Birthdays'
@@ -24,7 +24,7 @@ function greeting(d = new Date()) {
 }
 
 export function FriendList() {
-  const { friends, answers, dailyLogs, settings } = useData()
+  const { friends, answers, comparisons, dailyLogs, settings } = useData()
   const lock = useSession((s) => s.lock)
   const firstName = useSession((s) => s.user?.displayName?.trim().split(/\s+/)[0])
   const [q, setQ] = useState('')
@@ -33,16 +33,14 @@ export function FriendList() {
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase()
-    const list = friends
-      .filter((f) => !needle || [f.name, f.nickname].some((s) => s?.toLowerCase().includes(needle)))
-      .map((f) => ({ f, cov: coverage(f.id, answers), bday: nextBirthday(f.birthday)?.daysAway ?? Infinity }))
-    // Sorting happens here, after decryption — the server never sees names.
-    list.sort((a, b) =>
-      sort === 'name' ? a.f.name.localeCompare(b.f.name)
-      : sort === 'birthday' ? a.bday - b.bday || a.f.name.localeCompare(b.f.name)
-      : b.cov.ratio - a.cov.ratio || b.cov.answered - a.cov.answered || a.f.name.localeCompare(b.f.name))
+    // rankFriends already orders by accuracy, then coverage. Sorting happens here, after decryption: the server never sees names.
+    const list = rankFriends(friends, answers, comparisons)
+      .filter(({ friend: f }) => !needle || [f.name, f.nickname].some((s) => s?.toLowerCase().includes(needle)))
+      .map((r) => ({ ...r, bday: nextBirthday(r.friend.birthday)?.daysAway ?? Infinity }))
+    if (sort === 'name') list.sort((a, b) => a.friend.name.localeCompare(b.friend.name))
+    if (sort === 'birthday') list.sort((a, b) => a.bday - b.bday || a.friend.name.localeCompare(b.friend.name))
     return list
-  }, [friends, answers, q, sort])
+  }, [friends, answers, comparisons, q, sort])
 
   const log = dailyLogs.find((l) => l.date === today())
   const progress = dailyProgress(log, friends)
@@ -111,15 +109,20 @@ export function FriendList() {
                 {(Object.keys(sortLabels) as Sort[]).map((s) => <option key={s} value={s}>{sortLabels[s]}</option>)}
               </select>
             </label>
-            <button
-              type="button"
-              aria-label={searching ? 'Close search' : 'Search'}
-              aria-expanded={searching}
-              onClick={() => { setSearching(!searching); setQ('') }}
-              className="-m-2.5 flex size-10 items-center justify-center text-ink-muted"
-            >
-              {searching ? <X size={20} /> : <Search size={20} />}
-            </button>
+            <div className="flex items-center gap-4">
+              <Link to="/ranking" aria-label="Ranking" className="-m-2.5 mr-0 flex size-10 items-center justify-center text-ink-muted">
+                <Trophy size={20} />
+              </Link>
+              <button
+                type="button"
+                aria-label={searching ? 'Close search' : 'Search'}
+                aria-expanded={searching}
+                onClick={() => { setSearching(!searching); setQ('') }}
+                className="-m-2.5 flex size-10 items-center justify-center text-ink-muted"
+              >
+                {searching ? <X size={20} /> : <Search size={20} />}
+              </button>
+            </div>
           </div>
           {searching && (
             <Input
@@ -134,15 +137,19 @@ export function FriendList() {
           )}
 
           <ul className="mt-3 space-y-2.5">
-            {rows.map(({ f, cov }) => (
-              <li key={f.id}><FriendCard friend={f} known={cov.ratio} /></li>
+            {rows.map(({ friend: f, k }) => (
+              <li key={f.id}>
+                {k.accuracy !== null
+                  ? <FriendCard friend={f} value={k.accuracy} label="accuracy" />
+                  : <FriendCard friend={f} value={k.coverage.ratio} label="covered" />}
+              </li>
             ))}
           </ul>
           {rows.length === 0 && <p className="mt-3 text-ink-muted">No one matches “{q}”.</p>}
           {rows.length > 0 && (
             <p className="mt-4 text-caption text-ink-faint">
-              “Known” is how many of the {rows[0]!.cov.categoriesTotal} question categories have at least one answer.
-              Quiz results will count once quizzes arrive.
+              The bar is your guess accuracy once {MIN_CHECKED} guesses have been checked by a quiz, and until then how many of the{' '}
+              {rows[0]!.k.coverage.categoriesTotal} question categories have an answer. <Link to="/ranking" className="text-primary-dark">How it works</Link>
             </p>
           )}
         </>

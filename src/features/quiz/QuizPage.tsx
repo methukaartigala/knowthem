@@ -90,7 +90,7 @@ export function QuizPage() {
   }
 }
 
-function Message({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
+export function Message({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
   return (
     <Screen>
       <div className="mt-24 flex flex-col items-center text-center">
@@ -103,7 +103,7 @@ function Message({ title, body, action }: { title: string; body: string; action?
   )
 }
 
-function Thanks({ asker }: { asker: string }) {
+export function Thanks({ asker }: { asker: string }) {
   return (
     <Screen>
       <div className="mt-24 flex flex-col items-center text-center">
@@ -115,7 +115,7 @@ function Thanks({ asker }: { asker: string }) {
   )
 }
 
-function Intro({ quiz, onStart }: { quiz: QuizContent; onStart: () => void }) {
+export function Intro({ quiz, onStart }: { quiz: QuizContent; onStart: () => void }) {
   const n = quiz.questions.length
   return (
     <Screen>
@@ -138,7 +138,7 @@ function Intro({ quiz, onStart }: { quiz: QuizContent; onStart: () => void }) {
   )
 }
 
-function Asking({ quiz, onSend }: { quiz: QuizContent; onSend: (a: { questionId: string; value: string }[]) => Promise<void> }) {
+export function Asking({ quiz, onSend }: { quiz: QuizContent; onSend: (a: { questionId: string; value: string }[]) => Promise<void> }) {
   const [i, setI] = useState(0)
   const [values, setValues] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
@@ -163,7 +163,7 @@ function Asking({ quiz, onSend }: { quiz: QuizContent; onSend: (a: { questionId:
   return (
     <Screen>
       <TopBar right={<span className="text-label text-ink-muted" aria-hidden>{i + 1}/{quiz.questions.length}</span>} onBack={i > 0 ? () => setI(i - 1) : undefined} backLabel="Previous question">
-        <div className="ml-2.5 flex gap-1.5" aria-hidden>
+        <div className={cx('flex gap-1.5', i > 0 && 'ml-2.5')} aria-hidden>
           {quiz.questions.map((_, n) => <span key={n} className={cx('h-1.5 flex-1 rounded-pill', n < i ? 'bg-primary' : n === i ? 'bg-primary-soft' : 'bg-surface-warm')} />)}
         </div>
       </TopBar>

@@ -63,12 +63,12 @@ export function QuizBuilder() {
         Pick {QUIZ_MIN}–{QUIZ_MAX} questions. {first} answers them on their phone, no account needed, and their answers become the truth.
       </p>
 
-      <div className="mt-4 flex items-center justify-between gap-2">
+      <div className="mt-4">
         <p className={cx('text-label', ok ? 'text-sage' : 'text-ink-muted')} aria-live="polite">{count} of {QUIZ_MAX} selected{count < QUIZ_MIN && ` · at least ${QUIZ_MIN}`}</p>
-        {mine.size > 0 && <Button variant="link" onClick={suggest}>Pick ones I've answered</Button>}
+        {mine.size > 0 && <Button variant="link" className="px-0" onClick={suggest}>Pick ones I've answered</Button>}
       </div>
 
-      <div role="radiogroup" aria-label="Category" className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1">
+      <div role="radiogroup" aria-label="Category" className="-mx-6 flex items-start gap-2 overflow-x-auto px-6 pb-1">
         {['all', ...categories].map((c) => (
           <ChoiceChip key={c} selected={category === c} onClick={() => setCategory(c)} className="shrink-0 capitalize">{c}</ChoiceChip>
         ))}
