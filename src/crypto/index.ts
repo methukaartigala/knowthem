@@ -1,4 +1,5 @@
 export * from './aes'
 export * from './encoding'
+export * from './quiz'
 export * from './records'
 export * from './vault'

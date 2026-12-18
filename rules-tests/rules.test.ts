@@ -4,11 +4,14 @@ import { deleteApp, initializeApp, type FirebaseApp } from 'firebase/app'
 import {
   type Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, query, setDoc, updateDoc, where,
 } from 'firebase/firestore'
-import { createVault, encryptRecord } from '../src/crypto'
+import {
+  createVault, decryptQuiz, decryptQuizResponse, encryptQuiz, encryptQuizResponse, encryptRecord, generateQuizKey,
+} from '../src/crypto'
 
 let active: Firestore
 vi.mock('../src/firebase/app', () => ({ getDb: () => active }))
 import * as repo from '../src/firebase/repo'
+import * as quizRepo from '../src/firebase/quizRepo'
 
 const PROJECT = 'demo-knowthem'
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080').split(':')
@@ -233,5 +236,66 @@ describe('quizzes (CLAUDE.md §8)', () => {
     await denied(getDocs(collection(bob, 'quizzes/q1/responses')))
     await denied(deleteDoc(doc(bob, 'quizzes/q1')))
     await denied(getDoc(doc(bob, 'quizzes/q1/responses/carol')))
+  })
+})
+
+describe('the app\'s real quiz code paths (src/firebase/quizRepo.ts) against the rules', () => {
+  let owner: Firestore, friend: Firestore, other: Firestore
+  beforeAll(() => {
+    const mk = (uid: string, provider: 'google.com' | 'anonymous') => {
+      const app = initializeApp({ projectId: PROJECT, apiKey: 'fake' }, `r-${uid}-${apps.length}`)
+      apps.push(app)
+      const db = getFirestore(app)
+      connectFirestoreEmulator(db, host!, Number(port), { mockUserToken: { user_id: uid, firebase: { sign_in_provider: provider } } })
+      return db
+    }
+    owner = mk('owner1', 'google.com'); friend = mk('friend1', 'anonymous'); other = mk('friend2', 'anonymous')
+  })
+
+  it('create → friend opens and decrypts → friend answers → owner imports → close → delete', async () => {
+    const { key } = await generateQuizKey()
+    const content = { v: 1 as const, askerName: 'Sam', questions: [{ id: 'q1', text: 'Favourite film?', answerType: 'short_text' as const }] }
+    const sealed = await encryptQuiz(key, 'quiz-a', content)
+    await quizRepo.createQuiz(owner, 'quiz-a', { ...sealed, ownerUid: 'owner1', createdAt: Date.now(), expiresAt: Date.now() + 14 * 86_400_000, open: true })
+
+    const seen = await quizRepo.getQuiz(friend, 'quiz-a')
+    expect(await decryptQuiz(key, 'quiz-a', seen!)).toEqual(content)
+
+    const reply = await encryptQuizResponse(key, 'quiz-a', 'friend1', { v: 1, answers: [{ questionId: 'q1', value: 'Spirited Away' }] })
+    await quizRepo.submitResponse(friend, 'quiz-a', 'friend1', reply)
+    await denied(quizRepo.submitResponse(friend, 'quiz-a', 'friend1', reply)) // write-once
+    await denied(quizRepo.listResponses(friend, 'quiz-a'))
+
+    const [got] = await quizRepo.listResponses(owner, 'quiz-a')
+    expect(got!.id).toBe('friend1')
+    expect((await decryptQuizResponse(key, 'quiz-a', got!.id, got!)).answers[0]!.value).toBe('Spirited Away')
+
+    await quizRepo.closeQuiz(owner, 'quiz-a')
+    expect(await quizRepo.getQuiz(other, 'quiz-a')).toBeNull() // closed looks like "not available"
+    await denied(quizRepo.submitResponse(other, 'quiz-a', 'friend2', reply))
+
+    await quizRepo.deleteQuiz(owner, 'quiz-a')
+    expect(await quizRepo.getQuiz(owner, 'quiz-a')).toBeNull()
+    // Responses can't be listed once the parent is gone, so bring the quiz back and check they are really deleted.
+    await quizRepo.createQuiz(owner, 'quiz-a', { ...sealed, ownerUid: 'owner1', createdAt: Date.now(), expiresAt: Date.now() + 86_400_000, open: true })
+    expect(await quizRepo.listResponses(owner, 'quiz-a')).toEqual([])
+  })
+
+  it('a missing quiz is just null for the friend', async () => {
+    expect(await quizRepo.getQuiz(friend, 'nope')).toBeNull()
+  })
+
+  it('"delete everything" also removes my quizzes and their responses', async () => {
+    const { key } = await generateQuizKey()
+    for (const id of ['quiz-b', 'quiz-c']) {
+      const sealed = await encryptQuiz(key, id, { v: 1, askerName: 'Sam', questions: [] })
+      await quizRepo.createQuiz(owner, id, { ...sealed, ownerUid: 'owner1', createdAt: Date.now(), expiresAt: Date.now() + 86_400_000, open: true })
+    }
+    await quizRepo.submitResponse(friend, 'quiz-b', 'friend1', await encryptQuizResponse(key, 'quiz-b', 'friend1', { v: 1, answers: [] }))
+    await as(owner, () => repo.deleteEverything('owner1'))
+    expect((await getDocs(query(collection(owner, 'quizzes'), where('ownerUid', '==', 'owner1')))).size).toBe(0)
+    const again = await encryptQuiz(key, 'quiz-b', { v: 1, askerName: 'Sam', questions: [] })
+    await quizRepo.createQuiz(owner, 'quiz-b', { ...again, ownerUid: 'owner1', createdAt: Date.now(), expiresAt: Date.now() + 86_400_000, open: true })
+    expect(await quizRepo.listResponses(owner, 'quiz-b')).toEqual([]) // the friend's response went with it
   })
 })

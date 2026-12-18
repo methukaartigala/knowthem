@@ -2,6 +2,7 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore'
 import type { EncryptedRecord, VaultMeta } from '../crypto'
 import { getDb } from './app'
+import { deleteAllQuizzes } from './quizRepo'
 
 const metaRef = (uid: string) => doc(getDb(), 'users', uid, 'vault', 'meta')
 const recordsCol = (uid: string) => collection(getDb(), 'users', uid, 'records')
@@ -34,8 +35,9 @@ export function putRecord(uid: string, rec: EncryptedRecord) {
 
 export const deleteRecord = (uid: string, id: string) => deleteDoc(doc(recordsCol(uid), id))
 
-/** Deletes every record and the vault meta for this user. */
+/** Deletes every record, every quiz (with its responses) and the vault meta for this user. */
 export async function deleteEverything(uid: string) {
+  await deleteAllQuizzes(getDb(), uid)
   const snap = await getDocs(recordsCol(uid))
   for (let i = 0; i < snap.docs.length; i += 400) {
     const batch = writeBatch(getDb())
