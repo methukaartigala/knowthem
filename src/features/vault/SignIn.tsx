@@ -1,4 +1,4 @@
-import { Heart, ShieldCheck } from 'lucide-react'
+import { FlaskConical, Heart, ShieldCheck } from 'lucide-react'
 import { Button, ErrorText, Notice, Screen } from '../../components/ui'
 import { useSession } from '../../store/session'
 
@@ -37,6 +37,9 @@ export function SignIn() {
       </p>
 
       <div className="mt-auto pt-8">
+        <Notice tone="honey" icon={<FlaskConical size={20} />} className="mb-4 [&_div]:text-ink">
+          <strong className="font-semibold">Demo</strong> — please don't store real personal data.
+        </Notice>
         <ErrorText>{error}</ErrorText>
         <Button variant="google" onClick={signIn}>Continue with Google</Button>
         <Notice tone="sage" icon={<ShieldCheck size={20} />} className="mt-4">

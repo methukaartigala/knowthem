@@ -6,3 +6,6 @@ dev-dist
 *.log
 .firebase
 firestore-debug.log
+
+# TypeScript incremental build cache
+*.tsbuildinfo
