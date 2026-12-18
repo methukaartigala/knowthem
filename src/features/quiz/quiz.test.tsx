@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { createVault, decryptQuiz, importQuizKey } from '../../crypto'
@@ -192,4 +192,54 @@ it('"Check for answers" brings in what the friend sent and says so', async () =>
   expect(screen.getByText('Kasun answered 2 of 5 questions.')).toBeInTheDocument()
   await userEvent.click(screen.getByText('Check for answers'))
   expect(await screen.findByText('No new answers yet.')).toBeInTheDocument()
+})
+
+// ── comparison view ─────────────────────────────────────────────────────────────────────────────────────────────
+import { QuizResults } from './QuizResults'
+
+const cmp = (questionId: string, myValue: string, theirValue: string, outcome: 'right' | 'partly' | 'wrong' | null, auto: boolean) => ({
+  id: `c-${questionId}`, friendId: 'f1', questionId, quizId: 'quiz-1', quizAnswerId: `qa-${questionId}`, myValue, mySource: 'my_guess' as const,
+  myConfidence: 4 as const, theirValue, outcome, auto, createdAt: 1,
+})
+const renderResults = () =>
+  render(
+    <MemoryRouter initialEntries={['/quizzes/quiz-1/results']}>
+      <Routes><Route path="/quizzes/:quizId/results" element={<QuizResults />} /></Routes>
+    </MemoryRouter>,
+  )
+
+it('results: puts my answer next to theirs, asks me to mark free text, and saves my call', async () => {
+  await seedQuiz({ importedResponseIds: ['anon1'] })
+  await useData.getState().put('comparison', cmp('favour-01', 'Spirited Away', 'Princess Mononoke', null, false))
+  await useData.getState().put('comparison', cmp('food-21', 'Yes', 'No', 'wrong', true))
+  await useData.getState().put('comparison', cmp('favour-02', 'Lost', 'Lost', 'right', true))
+  await useData.getState().put('answer', { id: 'qa-new', friendId: 'f1', questionId: 'favour-03', value: 'Dune', source: 'quiz', confidence: 5, recordedAt: 1, lastConfirmedAt: 1 })
+  const user = userEvent.setup()
+  renderResults()
+
+  expect(screen.getByText('1 waiting for you to mark.')).toBeInTheDocument()
+  const pending = screen.getByRole('region', { name: 'Needs your call' })
+  expect(pending).toHaveTextContent('Spirited Away')
+  expect(pending).toHaveTextContent('Princess Mononoke')
+  expect(screen.getByRole('region', { name: 'Checked' })).toHaveTextContent('Decided automatically')
+  expect(screen.getByRole('region', { name: 'New to you' })).toHaveTextContent('Dune')
+
+  await user.click(within(pending).getByRole('radio', { name: 'Partly' }))
+  expect(useData.getState().comparisons.find((c) => c.questionId === 'favour-01')).toMatchObject({ outcome: 'partly', auto: false })
+  expect(await screen.findByText('Everything is checked.')).toBeInTheDocument()
+})
+
+it('results: I can overrule an automatic call', async () => {
+  await seedQuiz({ importedResponseIds: ['anon1'] })
+  await useData.getState().put('comparison', cmp('food-21', 'Yes', 'No', 'wrong', true))
+  renderResults()
+  await userEvent.click(screen.getByRole('radio', { name: 'Right' }))
+  expect(useData.getState().comparisons[0]).toMatchObject({ outcome: 'right', auto: false })
+  expect(screen.getByText('Marked by you.')).toBeInTheDocument()
+})
+
+it('results: says so before the friend has answered', async () => {
+  await seedQuiz()
+  renderResults()
+  expect(screen.getByText(/hasn't answered yet/)).toBeInTheDocument()
 })

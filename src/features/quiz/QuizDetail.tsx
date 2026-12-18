@@ -92,8 +92,11 @@ export function QuizDetail() {
         <p className="mt-1 text-body">
           {quiz.importedResponseIds.length === 0 ? `${first} hasn't answered yet.` : `${first} answered ${got} of ${asked.length} questions.`}
         </p>
-        <div className="mt-3">
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
           <Button variant="secondary" size="sm" disabled={busy} onClick={check}>Check for answers</Button>
+          {quiz.importedResponseIds.length > 0 && (
+            <Link to={`/quizzes/${quiz.id}/results`} className="press inline-flex h-9.5 items-center justify-center rounded-sm bg-primary px-3.5 text-label font-semibold text-on-primary">See results</Link>
+          )}
         </div>
         {checkMsg && <p role="status" className="mt-2 text-label text-sage">{checkMsg}</p>}
       </Card>
