@@ -14,10 +14,13 @@ import { FriendList } from './features/friends/FriendList'
 import { Today } from './features/questions/Today'
 import { QuizBuilder } from './features/quiz/QuizBuilder'
 import { QuizDetail } from './features/quiz/QuizDetail'
+import { QuizPage } from './features/quiz/QuizPage'
 import { Settings } from './features/settings/Settings'
 
 export function App() {
   if (!isFirebaseConfigured) return <ConfigMissing keys={missingConfigKeys} />
+  // A friend's quiz link: no Google sign-in, no vault, and none of the owner's session code runs.
+  if (location.pathname.startsWith('/q/')) return <QuizPage />
   return <ConfiguredApp />
 }
 
