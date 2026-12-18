@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ChevronRight, Send } from 'lucide-react'
 import { Avatar } from '../../components/Avatar'
 import { Button, Chip, Page, ProgressTrack, Screen, Segmented, TopBar } from '../../components/ui'
 import { formatBirthday, nextBirthday, parseBirthday } from '../../lib/dates'
 import { categoryCoverage, coverage } from '../../lib/knowledge'
+import { daysLeft, quizStatus } from '../quiz/service'
 import { useData } from '../../store/data'
 import { MemoryList } from '../memories/MemoryList'
 import { AnswersView } from '../questions/AnswersView'
@@ -17,6 +19,7 @@ export function FriendDetail() {
   const nav = useNavigate()
   const friend = useData((s) => s.friends.find((f) => f.id === id))
   const answers = useData((s) => s.answers)
+  const quizzes = useData((s) => s.quizzes)
   const removeFriend = useData((s) => s.removeFriend)
   const [tab, setTab] = useState<Tab>('answers')
 
@@ -78,6 +81,26 @@ export function FriendDetail() {
           {cov.answered} answers across {cov.categoriesCovered} of {cov.categoriesTotal} categories. The % is how many
           categories have at least one answer; bars show answers per category.
         </p>
+      </section>
+
+      <section aria-label="Quizzes" className="mt-3 space-y-2">
+        {quizzes.filter((q) => q.friendId === friend.id).sort((a, b) => b.createdAt - a.createdAt).map((q) => {
+          const st = quizStatus(q)
+          return (
+            <Link key={q.id} to={`/quizzes/${q.id}`} className="press flex items-center gap-3 rounded-sm bg-surface p-3.5 shadow-card">
+              <span className="min-w-0 flex-1">
+                <span className="block text-body font-semibold">Quiz · {q.questionIds.length} questions</span>
+                <span className="block text-caption text-ink-muted">
+                  {st === 'open' ? `Open, ${daysLeft(q)} day${daysLeft(q) === 1 ? '' : 's'} left` : st === 'closed' ? 'Closed' : 'Expired'}
+                </span>
+              </span>
+              <ChevronRight size={20} className="text-ink-faint" aria-hidden />
+            </Link>
+          )
+        })}
+        <Link to={`/friends/${friend.id}/quiz/new`} className="press flex h-13 items-center justify-center gap-2.5 rounded-md bg-primary-soft text-body font-semibold text-primary-dark">
+          <Send size={20} aria-hidden /> Send {first} a quiz
+        </Link>
       </section>
 
       <div className="mt-4.5">

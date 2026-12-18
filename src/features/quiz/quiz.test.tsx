@@ -22,7 +22,10 @@ vi.mock('../../firebase/repo', () => ({
   putRecord: vi.fn(async () => {}), deleteRecord: vi.fn(async () => {}), listRecords: vi.fn(async () => []), getVaultMeta: vi.fn(), setVaultMeta: vi.fn(),
 }))
 
+import * as quizRepo from '../../firebase/quizRepo'
 import { QuizBuilder } from './QuizBuilder'
+import { QuizDetail } from './QuizDetail'
+import { FriendDetail } from '../friends/FriendDetail'
 
 const friend = { id: 'f1', name: 'Kasun Perera', customFields: [], createdAt: 0 }
 
@@ -95,4 +98,81 @@ it('hides sensitive questions until I ask for them', async () => {
   await user.click(screen.getByLabelText(/Include sensitive questions/))
   await waitFor(() => expect(screen.getAllByText('Sensitive').length).toBeGreaterThan(0))
   expect(screen.getByText(/only ever stored when Kasun gives them/)).toBeInTheDocument()
+})
+
+// ── share sheet ─────────────────────────────────────────────────────────────────────────────────────────────────
+const seedQuiz = (over: object = {}) => {
+  const quiz = {
+    id: 'quiz-1', friendId: 'f1', questionIds: ['favour-01', 'favour-02', 'favour-03', 'favour-04', 'favour-05'], key: 'K'.repeat(43),
+    createdAt: Date.now(), expiresAt: Date.now() + 5 * 86_400_000, closed: false, importedResponseIds: [], ...over,
+  }
+  return useData.getState().put('quiz', quiz)
+}
+const renderDetail = () =>
+  render(
+    <MemoryRouter initialEntries={['/quizzes/quiz-1']}>
+      <Routes>
+        <Route path="/quizzes/:quizId" element={<QuizDetail />} />
+        <Route path="/friends/:id" element={<FriendDetail />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+
+it('shows the share link with the key in the #fragment, and copies it', async () => {
+  await seedQuiz()
+  const user = userEvent.setup()
+  const writeText = vi.fn(async () => {})
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+  renderDetail()
+  const link = `${location.origin}/q/quiz-1#${'K'.repeat(43)}`
+  expect(screen.getByTestId('quiz-link')).toHaveTextContent(link)
+  expect(screen.getByText('Open · 5 days left')).toBeInTheDocument()
+  await user.click(screen.getByText('Copy link'))
+  expect(writeText).toHaveBeenCalledWith(link)
+  expect(await screen.findByText('Copied')).toBeInTheDocument()
+})
+
+it('closing the quiz closes it on the server, keeps it in my vault, and hides the link', async () => {
+  await seedQuiz()
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  renderDetail()
+  await userEvent.click(screen.getByText('Close quiz'))
+  await waitFor(() => expect(useData.getState().quizzes[0]!.closed).toBe(true))
+  expect(quizRepo.closeQuiz).toHaveBeenCalledWith(expect.anything(), 'quiz-1')
+  expect(screen.queryByTestId('quiz-link')).not.toBeInTheDocument()
+  expect(screen.getByText('Closed')).toBeInTheDocument()
+})
+
+it('an expired quiz shows as expired with no link to share', async () => {
+  await seedQuiz({ expiresAt: Date.now() - 1000 })
+  renderDetail()
+  expect(screen.getByText('Expired')).toBeInTheDocument()
+  expect(screen.queryByTestId('quiz-link')).not.toBeInTheDocument()
+  expect(screen.queryByText('Close quiz')).not.toBeInTheDocument()
+})
+
+it('deleting removes it from the server and my vault', async () => {
+  await seedQuiz()
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  renderDetail()
+  await userEvent.click(screen.getByText('Delete quiz'))
+  await waitFor(() => expect(useData.getState().quizzes).toHaveLength(0))
+  expect(quizRepo.deleteQuiz).toHaveBeenCalledWith(expect.anything(), 'quiz-1')
+})
+
+it("the friend's profile lists their quizzes and deleting the friend deletes them too", async () => {
+  await seedQuiz()
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  render(
+    <MemoryRouter initialEntries={['/friends/f1']}>
+      <Routes><Route path="/friends/:id" element={<FriendDetail />} /><Route path="/" element={<p>home</p>} /></Routes>
+    </MemoryRouter>,
+  )
+  expect(screen.getByText(/Quiz · 5 questions/)).toBeInTheDocument()
+  expect(screen.getByText(/Send Kasun a quiz/)).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('tab', { name: 'Details' }))
+  await userEvent.click(screen.getByText('Delete friend'))
+  await screen.findByText('home')
+  expect(useData.getState().quizzes).toHaveLength(0)
+  expect(quizRepo.deleteQuiz).toHaveBeenCalledWith(expect.anything(), 'quiz-1')
 })

@@ -1,6 +1,8 @@
 // Decrypted, in-memory app data. Exists only while the vault is unlocked; cleared on lock.
 import { create } from 'zustand'
 import { type EncryptedRecord, decryptRecord, encryptRecord } from '../crypto'
+import { getDb } from '../firebase/app'
+import * as quizRepo from '../firebase/quizRepo'
 import * as repo from '../firebase/repo'
 import {
   type Answer, type Comparison, type DailyLog, DEFAULT_SETTINGS, type Friend, type Memory, type Quiz, type RecordType, type Settings,
@@ -166,7 +168,11 @@ export const useData = create<DataState>((set, get) => ({
   async removeFriend(id) {
     const { memories, answers, quizzes, comparisons, remove } = get()
     for (const c of comparisons.filter((c) => c.friendId === id)) await remove('comparison', c.id)
-    for (const q of quizzes.filter((q) => q.friendId === id)) await remove('quiz', q.id)
+    for (const q of quizzes.filter((q) => q.friendId === id)) {
+      // Take the quiz and the friend's answers off the server too. Offline, it just can't be opened any more (the key goes with the record).
+      try { await quizRepo.deleteQuiz(getDb(), q.id) } catch { /* best effort */ }
+      await remove('quiz', q.id)
+    }
     for (const m of memories.filter((m) => m.friendId === id)) await remove('memory', m.id)
     for (const a of answers.filter((a) => a.friendId === id)) await remove('answer', a.id)
     await remove('friend', id)
