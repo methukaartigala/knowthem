@@ -1,5 +1,5 @@
+import { Cake } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Card } from '../../components/ui'
 import { nextBirthday } from '../../lib/dates'
 import type { Friend } from '../../types'
 
@@ -10,23 +10,25 @@ export function upcomingBirthdays(friends: Friend[], withinDays = 60, now = new 
     .sort((a, b) => a.next.daysAway - b.next.daysAway)
 }
 
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name
+
+/** Honey strip for the soonest birthday in the next 14 days (and a count if there are more). */
 export function Birthdays({ friends }: { friends: Friend[] }) {
-  const list = upcomingBirthdays(friends).slice(0, 5)
-  if (!list.length) return null
+  const list = upcomingBirthdays(friends, 14)
+  const first = list[0]
+  if (!first) return null
+  const { friend, next } = first
+  const when = next.daysAway === 0 ? 'is today' : next.daysAway === 1 ? 'is tomorrow' : `is in ${next.daysAway} days`
   return (
-    <Card className="mb-4">
-      <h2 className="mb-2 text-sm font-semibold">Upcoming birthdays</h2>
-      <ul className="space-y-1">
-        {list.map(({ friend, next }) => (
-          <li key={friend.id} className="flex justify-between text-sm">
-            <Link to={`/friends/${friend.id}`} className="text-indigo-600 dark:text-indigo-300">{friend.name}</Link>
-            <span className="text-slate-500">
-              {next.daysAway === 0 ? 'Today 🎂' : next.daysAway === 1 ? 'Tomorrow' : `in ${next.daysAway} days`}
-              {next.turning ? ` · turns ${next.turning}` : ''}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <Link to={`/friends/${friend.id}`} className="press flex items-center gap-3 rounded-md bg-honey-soft px-3.5 py-3">
+      <Cake size={22} className="shrink-0 text-honey" aria-hidden />
+      <span className="min-w-0 flex-1 text-body font-semibold">
+        {firstName(friend.name)}’s birthday {when}
+        {list.length > 1 && <span className="block text-caption text-ink-muted">+{list.length - 1} more in the next 2 weeks</span>}
+      </span>
+      <span className="shrink-0 text-label text-honey">
+        {next.date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+      </span>
+    </Link>
   )
 }

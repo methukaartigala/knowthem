@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { Button, Card, ErrorText, Field, Input, Page } from '../../components/ui'
+import { Download, LogOut, Trash2 } from 'lucide-react'
+import { Button, Card, ErrorText, Field, Input, Notice, Page } from '../../components/ui'
 import { seedFakeData } from '../../dev/seed'
 import { buildExport, decryptExport, parseExport } from '../../lib/backup'
 import { useData } from '../../store/data'
 import { localdb } from '../../store/localdb'
 import { useSession } from '../../store/session'
 import type { Settings as S } from '../../types'
-
-const selectCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800'
 
 export function Settings() {
   const { settings, put } = useData()
@@ -26,7 +25,7 @@ export function Settings() {
     const blob = new Blob([JSON.stringify(buildExport(meta!, await localdb.all()))], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `circle-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `knowthem-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
     setMsg('Backup saved. It is encrypted — you will need your passphrase or recovery key to restore it.')
@@ -45,54 +44,53 @@ export function Settings() {
   }
 
   return (
-    <Page title="Settings">
-      <Card className="mb-4">
-        <Field label="Theme">
-          <select className={selectCls} value={settings.theme} onChange={(e) => set({ theme: e.target.value as S['theme'] })}>
-            <option value="system">Match my device</option><option value="light">Light</option><option value="dark">Dark</option>
-          </select>
-        </Field>
-        <Field label="Daily questions"><Input type="number" min={1} max={20} value={settings.dailyQuestionCount} onChange={(e) => set({ dailyQuestionCount: num(e.target.value, 1, 20, 5) })} /></Field>
+    <Page title="Me" eyebrow="Settings">
+      <Card className="mb-4 space-y-4">
+        <h2 className="text-heading">Daily routine</h2>
+        <Field label="Questions per day"><Input type="number" min={1} max={20} value={settings.dailyQuestionCount} onChange={(e) => set({ dailyQuestionCount: num(e.target.value, 1, 20, 5) })} /></Field>
         <Field label="Auto-lock after (minutes idle)"><Input type="number" min={1} max={60} value={settings.autoLockMinutes} onChange={(e) => set({ autoLockMinutes: num(e.target.value, 1, 60, 10) })} /></Field>
       </Card>
 
       <Card className="mb-4">
-        <h2 className="mb-2 font-semibold">Backup</h2>
-        <Button variant="secondary" onClick={exportAll}>Export encrypted backup</Button>
-        <hr className="my-4 border-slate-200 dark:border-slate-700" />
-        <Field label="Import a backup"><input type="file" accept="application/json,.json" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></Field>
-        {file && (<>
+        <h2 className="mb-1 text-heading">Backup</h2>
+        <p className="mb-3 text-label font-normal text-ink-muted">One encrypted file. You need your passphrase or recovery key to restore it.</p>
+        <Button variant="secondary" onClick={exportAll}><Download size={20} aria-hidden /> Export encrypted backup</Button>
+        <hr className="my-4 border-border" />
+        <Field label="Import a backup">
+          <input type="file" accept="application/json,.json" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full text-label font-normal text-ink-muted file:mr-3 file:h-9.5 file:rounded-sm file:border-0 file:bg-primary-soft file:px-3.5 file:text-label file:text-primary-dark" />
+        </Field>
+        {file && (<div className="mt-4 space-y-3">
           <Field label={useRecovery ? 'Recovery key of the vault it came from' : 'Passphrase of the vault it came from'}>
             <Input type={useRecovery ? 'text' : 'password'} value={secret} onChange={(e) => setSecret(e.target.value)} />
           </Field>
-          <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={useRecovery} onChange={(e) => setUseRecovery(e.target.checked)} /> Use a recovery key instead</label>
+          <label className="flex items-center gap-2 text-label font-normal"><input type="checkbox" className="size-4 accent-primary" checked={useRecovery} onChange={(e) => setUseRecovery(e.target.checked)} /> Use a recovery key instead</label>
           <Button onClick={importFile} disabled={!secret}>Import</Button>
-        </>)}
+        </div>)}
         <ErrorText>{err}</ErrorText>
-        {msg && <p role="status" className="mt-2 text-sm text-green-700 dark:text-green-400">{msg}</p>}
+        {msg && <Notice tone="sage" className="mt-3"><span role="status">{msg}</span></Notice>}
       </Card>
 
       {import.meta.env.DEV && (
         <Card className="mb-4">
-          <h2 className="mb-2 font-semibold">Developer</h2>
-          <Button variant="secondary" onClick={seedFakeData}>Add fake sample friends</Button>
+          <h2 className="mb-3 text-heading">Developer</h2>
+          <Button variant="ghost" onClick={seedFakeData}>Add fake sample friends</Button>
         </Card>
       )}
 
       <Card className="mb-4">
-        <h2 className="mb-1 font-semibold">Account</h2>
-        <p className="mb-2 text-sm text-slate-500">{user?.email}</p>
-        <Button variant="secondary" onClick={signOut}>Sign out</Button>
-        <p className="mt-1 text-xs text-slate-500">Signing out also clears the copy stored on this device.</p>
+        <h2 className="text-heading">Account</h2>
+        <p className="mb-3 text-label font-normal text-ink-muted">{user?.email}</p>
+        <Button variant="ghost" onClick={signOut}><LogOut size={20} aria-hidden /> Sign out</Button>
+        <p className="mt-2 text-caption text-ink-muted">Signing out also clears the copy stored on this device.</p>
       </Card>
 
-      <Card className="border-red-300">
-        <h2 className="mb-1 font-semibold text-red-700 dark:text-red-400">Delete everything</h2>
-        <p className="mb-2 text-sm">Permanently deletes all your friends, answers, memories and your vault from the server and this device. There is no undo.</p>
-        <Field label='Type DELETE to confirm'><Input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} /></Field>
-        <Button variant="danger" disabled={confirmText !== 'DELETE'} onClick={async () => {
+      <Card className="border-[1.5px] border-primary-soft">
+        <h2 className="mb-1 text-heading text-primary-dark">Delete everything</h2>
+        <p className="mb-4 text-label font-normal text-ink-muted">Permanently deletes all your friends, answers, memories and your vault from the server and this device. There is no undo.</p>
+        <Field label="Type DELETE to confirm"><Input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} /></Field>
+        <Button variant="danger" className="mt-4" disabled={confirmText !== 'DELETE'} onClick={async () => {
           try { await wipeEverything() } catch (e) { setErr(e instanceof Error ? e.message : 'Could not delete. Check your connection.') }
-        }}>Delete everything</Button>
+        }}><Trash2 size={20} aria-hidden /> Delete everything</Button>
       </Card>
     </Page>
   )

@@ -1,4 +1,4 @@
-# CLAUDE.md — Project spec for "Circle" (working name)
+# CLAUDE.md — Project spec for "KnowThem"
 
 This file is the source of truth for this project. Read it fully before making changes.
 When a task conflicts with this file, stop and ask instead of guessing.

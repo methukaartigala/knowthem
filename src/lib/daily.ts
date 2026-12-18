@@ -80,3 +80,11 @@ export function pickDailyQuestions({ friends, answers, logs, count, date, alread
   }
   return picked
 }
+
+/** Today's questions that are still valid (friend and question exist), and the ones not yet handled. */
+export function dailyProgress(log: DailyLog | undefined, friends: Friend[]) {
+  const planned = (log?.planned ?? []).filter((p) => friends.some((f) => f.id === p.friendId) && questionById.has(p.questionId))
+  const handled = new Set((log?.entries ?? []).map((e) => `${e.friendId}|${e.questionId}`))
+  const todo = planned.filter((p) => !handled.has(`${p.friendId}|${p.questionId}`))
+  return { planned, todo, done: planned.length - todo.length }
+}

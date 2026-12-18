@@ -6,6 +6,7 @@ import type { RecordType } from '../types'
 
 /** An export is just the already-encrypted records plus the wrapped keys. It contains no plaintext. */
 export interface ExportFile {
+  /** Format marker from when the app was called Circle. Kept so older backups still import. */
   app: 'circle'
   format: 1
   exportedAt: number
@@ -19,9 +20,9 @@ export const buildExport = (vaultMeta: VaultMeta, records: EncryptedRecord[]): E
 
 export function parseExport(text: string): ExportFile {
   let f: unknown
-  try { f = JSON.parse(text) } catch { throw new Error("That file isn't a Circle export.") }
+  try { f = JSON.parse(text) } catch { throw new Error("That file isn't a KnowThem backup.") }
   const x = f as Partial<ExportFile>
-  if (x?.app !== 'circle' || x.format !== 1 || !x.vaultMeta || !Array.isArray(x.records)) throw new Error("That file isn't a Circle export.")
+  if (x?.app !== 'circle' || x.format !== 1 || !x.vaultMeta || !Array.isArray(x.records)) throw new Error("That file isn't a KnowThem backup.")
   return x as ExportFile
 }
 

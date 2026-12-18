@@ -1,7 +1,87 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* KnowThem design tokens — see design/DESIGN.md. Light only for now; every color goes through a token
+   so a dark palette can be added later by overriding these variables under .dark. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --color-bg: #fbf6ef;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f4eadf;
+  --color-border: #eadfd3;
+  --color-ink: #2b2320;
+  --color-ink-muted: #7a6a60;
+  --color-ink-faint: #a89a8f;
+  --color-on-primary: #ffffff;
+  --color-primary: #e8735a;
+  --color-primary-dark: #c9573f;
+  --color-primary-soft: #fbe3db;
+  --color-sage: #5e8f6c;
+  --color-sage-soft: #e3efe6;
+  --color-honey: #d99a2b;
+  --color-honey-soft: #fcefd3;
+  --color-lavender: #7c69c9;
+  --color-lavender-soft: #ece8fa;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing scale 4 · 8 · 12 · 16 · 20 · 24 · 32 = p-1 · p-2 · p-3 · p-4 · p-5 · p-6 · p-8 */
+  --spacing: 4px;
+  --spacing-gutter: 24px; /* content padding left/right */
+  --spacing-top: 56px; /* content padding top */
+
+  --shadow-card: 0 6px 20px rgba(110, 69, 46, 0.08);
+
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+
+  /* Text styles. Display and Title are Fraunces: use them as `font-serif text-title`. */
+  --text-display: 32px;
+  --text-display--line-height: 38px;
+  --text-display--letter-spacing: -0.5px;
+  --text-display--font-weight: 600;
+  --text-title: 24px;
+  --text-title--line-height: 30px;
+  --text-title--letter-spacing: -0.3px;
+  --text-title--font-weight: 600;
+  --text-heading: 17px;
+  --text-heading--line-height: 24px;
+  --text-heading--font-weight: 700;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 600;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0.2px;
+  --text-caption--font-weight: 500;
+
+  --animate-slide-in: slide-in 200ms ease-out;
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(32px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 @layer base {
-  body { @apply bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 antialiased; }
+  body { @apply bg-bg font-sans text-body text-ink antialiased; }
   button, input, select, textarea { font: inherit; }
+  ::placeholder { color: var(--color-ink-faint); }
+}
+
+@utility press {
+  transition: transform 150ms ease-out, filter 150ms ease-out, background-color 150ms ease-out;
+  &:active:not(:disabled) { transform: scale(0.98); filter: brightness(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }

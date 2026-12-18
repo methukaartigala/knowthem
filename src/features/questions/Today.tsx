@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { Button, Card, Page } from '../../components/ui'
-import { pickDailyQuestions } from '../../lib/daily'
+import { Link, useNavigate } from 'react-router-dom'
+import { Sparkle } from 'lucide-react'
+import { Avatar } from '../../components/Avatar'
+import { BottomActions, Button, Chip, IconBadge, Screen, TopBar, cx } from '../../components/ui'
+import { dailyProgress, pickDailyQuestions } from '../../lib/daily'
 import { today } from '../../lib/dates'
 import { questionById } from '../../lib/questions'
 import { useData } from '../../store/data'
 import type { DailyLog } from '../../types'
-import { Avatar } from '../friends/Avatar'
 import { AnswerForm } from './AnswerForm'
 
 export function Today() {
   const { friends, answers, dailyLogs, settings, put } = useData()
+  const nav = useNavigate()
   const date = today()
   const log = dailyLogs.find((l) => l.date === date)
   const planning = useRef(false)
@@ -31,52 +33,100 @@ export function Today() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [log, friends.length])
 
-  if (!friends.length)
-    return <Page title="Today"><Card><p>Add a friend first, then come back for today's questions.</p><Link to="/friends/new" className="text-indigo-600">Add a friend</Link></Card></Page>
+  const close = () => nav('/')
 
-  const planned = (log?.planned ?? []).filter((p) => friends.some((f) => f.id === p.friendId) && questionById.has(p.questionId))
-  const handled = new Set((log?.entries ?? []).map((e) => `${e.friendId}|${e.questionId}`))
-  const todo = planned.filter((p) => !handled.has(`${p.friendId}|${p.questionId}`))
+  if (!friends.length)
+    return (
+      <Screen>
+        <TopBar onBack={close} back="close" backLabel="Close" />
+        <div className="mt-16 flex flex-col items-center text-center">
+          <IconBadge round><Sparkle size={36} /></IconBadge>
+          <h1 className="mt-6 font-serif text-title">No questions yet</h1>
+          <p className="mt-2 text-ink-muted">Add a friend first, then come back for today's questions.</p>
+        </div>
+        <BottomActions>
+          <Link to="/friends/new" className="press flex h-13 items-center justify-center rounded-md bg-primary text-body font-semibold text-on-primary">
+            Add a friend
+          </Link>
+        </BottomActions>
+      </Screen>
+    )
+
+  const { planned, todo, done } = dailyProgress(log, friends)
 
   const record = (friendId: string, questionId: string, result: DailyLog['entries'][number]['result']) =>
     put('dailyLog', { ...(log as DailyLog), entries: [...(log?.entries ?? []), { friendId, questionId, result }] })
 
+  const current = todo[0]
+  const f = current && friends.find((x) => x.id === current.friendId)!
+  const q = current && questionById.get(current.questionId)!
+
   return (
-    <Page title="Today">
-      <p className="mb-4 text-sm text-slate-500">{planned.length - todo.length} of {planned.length} done</p>
-      {todo.slice(0, 1).map((p) => {
-        const f = friends.find((x) => x.id === p.friendId)!
-        const q = questionById.get(p.questionId)!
-        return (
-          <Card key={p.friendId + p.questionId}>
-            <div className="mb-3 flex items-center gap-2">
-              <Avatar name={f.name} photo={f.photo} size={36} />
-              <span className="font-medium">{f.name}</span>
-              <span className="ml-auto text-xs capitalize text-slate-500">{q.category}</span>
+    <Screen>
+      <TopBar
+        onBack={close}
+        back="close"
+        backLabel="Close"
+        right={planned.length > 0 && <span className="text-label text-ink-muted" aria-hidden>{Math.min(done + 1, planned.length)}/{planned.length}</span>}
+      >
+        {planned.length > 0 && (
+          <div className="ml-2.5 flex gap-1.5" aria-hidden>
+            {planned.map((_, i) => (
+              <span key={i} className={cx('h-1.5 flex-1 rounded-pill transition-colors', i < done ? 'bg-primary' : i === done ? 'bg-primary-soft' : 'bg-surface-warm')} />
+            ))}
+          </div>
+        )}
+      </TopBar>
+      <p className="sr-only" role="status">{done} of {planned.length} done</p>
+
+      {f && q && current ? (
+        <>
+          <div className="mt-7 flex items-center gap-2.5">
+            <Avatar id={f.id} name={f.name} photo={f.photo} size={40} />
+            <div>
+              <p className="text-caption text-ink-muted">About</p>
+              <p className="text-body font-semibold">{f.name}</p>
             </div>
-            <p className="mb-3 text-lg">{q.text}</p>
+          </div>
+          <div className="mt-4 flex flex-1 flex-col">
             <AnswerForm
+              key={f.id + q.id}
+              variant="daily"
               question={q}
+              submitLabel="Save answer"
+              header={<>
+                <Chip tone="primary" className="px-3.5 py-2 capitalize">{q.category}</Chip>
+                <h1 className="mt-4.5 mb-4.5 font-serif text-title">{q.text}</h1>
+              </>}
               onSubmit={async (d) => {
                 const now = Date.now()
                 await put('answer', { id: crypto.randomUUID(), friendId: f.id, questionId: q.id, ...d, recordedAt: now, lastConfirmedAt: now })
                 await record(f.id, q.id, 'answered')
               }}
               extra={<>
-                <Button type="button" variant="ghost" onClick={() => record(f.id, q.id, 'skipped')}>Skip</Button>
-                <Button type="button" variant="ghost" onClick={() => record(f.id, q.id, 'dont_know')}>I don't know</Button>
+                <Button variant="ghost" onClick={() => record(f.id, q.id, 'skipped')}>Skip</Button>
+                <Button variant="ghost" onClick={() => record(f.id, q.id, "dont_know")}>I don't know</Button>
               </>}
             />
-            {todo.length > 1 && <p className="mt-3 text-xs text-slate-500">{todo.length - 1} more after this</p>}
-          </Card>
-        )
-      })}
-      {todo.length === 0 && log && (
-        <Card>
-          <p className="mb-3">{planned.length ? "That's all for today. Nice work!" : 'No more questions to ask right now.'}</p>
-          <Button variant="secondary" onClick={plan}>Give me more</Button>
-        </Card>
-      )}
-    </Page>
+          </div>
+        </>
+      ) : log ? (
+        <>
+          <div className="mt-16 flex flex-col items-center text-center">
+            <IconBadge round><Sparkle size={36} /></IconBadge>
+            <h1 className="mt-6 font-serif text-title">{planned.length ? "That's all for today" : 'Nothing to ask right now'}</h1>
+            <p className="mt-2 text-ink-muted">
+              {planned.length ? 'Nice work. Come back tomorrow for more.' : 'You’ve covered what there is to ask for now.'}
+            </p>
+          </div>
+          <BottomActions>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button variant="ghost" onClick={plan}>Give me more</Button>
+              <Button onClick={close}>Done</Button>
+            </div>
+          </BottomActions>
+        </>
+      ) : null}
+    </Screen>
   )
 }

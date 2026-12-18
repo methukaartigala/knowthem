@@ -8,7 +8,7 @@ let active: Firestore
 vi.mock('../src/firebase/app', () => ({ getDb: () => active }))
 import * as repo from '../src/firebase/repo'
 
-const PROJECT = 'demo-circle'
+const PROJECT = 'demo-knowthem'
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080').split(':')
 const apps: FirebaseApp[] = []
 

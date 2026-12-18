@@ -1,5 +1,5 @@
 {
-  "name": "circle",
+  "name": "knowthem",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,11 +9,14 @@
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview",
-    "test:rules": "npx -y firebase-tools@13 emulators:exec --only firestore --project demo-circle \"vitest run --config vitest.rules.config.ts\""
+    "test:rules": "npx -y firebase-tools@13 emulators:exec --only firestore --project demo-knowthem \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
     "firebase": "^13.5.1",
     "idb": "^8.0.4",
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",

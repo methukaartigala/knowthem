@@ -83,3 +83,18 @@ Not covered by tests: Firebase's own SDK logging (it logs document paths, which 
 
 ## Next
 Phase 2 (quiz links + knowledge score) — waiting for your go-ahead per CLAUDE.md §9.
+
+## KnowThem restyle (2026-12-18)
+- App renamed Circle → KnowThem (title, PWA manifest, package name, recovery-key and backup file names, messages).
+  **Kept on purpose:** the `circle:` AAD strings in `src/crypto`, the `circle-cache` IndexedDB name and the
+  `app: 'circle'` marker in backup files. These are format identifiers: changing them would make existing
+  encrypted records, unsynced local changes and older backups unreadable.
+- UI follows `design/DESIGN.md` and the screen PNGs in `design/`. Tokens, radii, spacing and text styles are in
+  the `@theme` block of `src/index.css`. Fonts are self-hosted via @fontsource (DM Sans, Fraunces). Icons come from lucide-react.
+- Shared components: `components/ui.tsx` (Button, Field/Input, Chip/ChoiceChip, Card, Notice, Segmented, TopBar,
+  BottomActions…), `components/Avatar.tsx`, `FriendCard.tsx`, `TabBar.tsx`.
+- Where the build differs from the design:
+  - The recovery key is the real base32 key, shown as 13 numbered 4-character groups, not 12 words.
+  - "Friends since YEAR" became "added MONTH YEAR", because we don't store when a friendship began.
+  - Profile bars show the 4 categories with the most answers.
+  - The theme picker was removed from Settings because the design is light-only for now. The stored `theme` setting is untouched.

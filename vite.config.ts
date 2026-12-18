@@ -10,11 +10,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Circle',
-        short_name: 'Circle',
+        name: 'KnowThem',
+        short_name: 'KnowThem',
         description: 'A private, encrypted place for what you know about your friends.',
-        theme_color: '#4f46e5',
-        background_color: '#ffffff',
+        theme_color: '#FBF6EF',
+        background_color: '#FBF6EF',
         display: 'standalone',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -23,7 +23,7 @@ export default defineConfig({
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'] },
     }),
   ],
   test: {

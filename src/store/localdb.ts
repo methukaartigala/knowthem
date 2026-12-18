@@ -15,6 +15,7 @@ interface Schema extends DBSchema {
 }
 
 let dbp: Promise<IDBPDatabase<Schema>> | undefined
+// DB name kept from when the app was called Circle: renaming it would orphan unsynced local changes.
 const db = () =>
   (dbp ??= openDB<Schema>('circle-cache', 1, {
     upgrade(d) {

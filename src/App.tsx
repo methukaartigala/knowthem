@@ -25,7 +25,7 @@ function ConfiguredApp() {
 
   switch (status) {
     case 'loading':
-      return <p className="p-6 text-slate-500">Loading…</p>
+      return <p className="px-gutter pt-top text-ink-muted" role="status">Loading…</p>
     case 'signedOut':
       return <SignIn />
     case 'needsSetup':
@@ -34,11 +34,13 @@ function ConfiguredApp() {
       return <Unlock />
     case 'error':
       return (
-        <main className="mx-auto max-w-md p-6">
-          <h1 className="mb-2 text-xl font-semibold">Couldn't load your vault</h1>
+        <main className="mx-auto max-w-md px-gutter pt-top">
+          <h1 className="mb-2 font-serif text-title">Couldn't load your vault</h1>
           <ErrorText>{error}</ErrorText>
-          <Button onClick={() => location.reload()}>Try again</Button>{' '}
-          <Button variant="secondary" onClick={signOut}>Sign out</Button>
+          <div className="mt-4 space-y-3">
+            <Button onClick={() => location.reload()}>Try again</Button>
+            <Button variant="ghost" onClick={signOut}>Sign out</Button>
+          </div>
         </main>
       )
     case 'unlocked':
