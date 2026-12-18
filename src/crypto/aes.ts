@@ -42,8 +42,9 @@ export async function openJson<T>(key: CryptoKey, sealed: Sealed, aad?: string):
   return JSON.parse(dec.decode(await open(key, sealed, aad))) as T
 }
 
-export async function importAesKey(raw: Uint8Array<ArrayBuffer>, extractable = false): Promise<CryptoKey> {
-  return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM', length: 256 }, extractable, ['encrypt', 'decrypt'])
+/** Always non-extractable: once imported, a key's raw bytes can't be read back out. */
+export async function importAesKey(raw: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
+  return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
 }
 
 export function randomBytes(n: number): Uint8Array<ArrayBuffer> {

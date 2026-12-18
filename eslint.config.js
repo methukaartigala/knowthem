@@ -18,7 +18,11 @@ export default tseslint.config(
       'no-restricted-syntax': [
         'error',
         {
-          selector: "MemberExpression[property.name='subtle']",
+          selector: "MemberExpression[property.name='subtle'], MemberExpression[property.value='subtle']",
+          message: 'crypto.subtle may only be used inside src/crypto/.',
+        },
+        {
+          selector: "ObjectPattern > Property[key.name='subtle']",
           message: 'crypto.subtle may only be used inside src/crypto/.',
         },
       ],

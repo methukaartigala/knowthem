@@ -1,15 +1,12 @@
 # PROGRESS
 
-**Status: Phase 1 code is complete. `lint`, `test` (44 tests) and `build` all pass.**
+**Status: Phase 1 code is complete and the crypto review is done. `lint`, `test` (61 tests) and `build` all pass.**
 It has NOT been run against a real Firebase project or on a phone — see "Not verified" below.
 
 ## Environment notes
-- `npm` isn't installed on this machine (only Node 22). I ran npm from a tarball unpacked in a scratch folder
-  outside the repo, so nothing was installed globally. On your own machine just use normal `npm install`.
-  (That npm version warns it wants Node >= 22.22.2; everything still worked.)
 - The folder wasn't a git repo; I ran `git init` (branch `main`) with a repo-local identity "Claude Code".
-  Commits carry the Co-Authored-By line. Nothing was pushed anywhere.
-- No deploys, no Firebase console access, no global installs.
+  Nothing has been pushed anywhere.
+- No deploys, no Firebase console access.
 
 ## Done (one commit per step)
 1. Scaffold: Vite + React + strict TS + Tailwind + PWA + Vitest + ESLint. Missing/placeholder `VITE_FIREBASE_*`
@@ -38,24 +35,54 @@ It has NOT been run against a real Firebase project or on a phone — see "Not v
   `users/{uid}/records` in the console: docs should only have `type, iv, ciphertext, updatedAt, version`.
 - `firestore.rules` has not been run against the emulator. Review it before you deploy.
 - Photo resize (needs a real canvas; jsdom has none) and layout on a phone.
-- PWA install: I only added an SVG icon. Some phones want 192/512 PNG icons — add them to `public/`.
 - Sync model is simple: last write wins, remote listing replaces the local cache after the outbox is flushed.
   Editing on two devices at once while one is offline can lose an edit. There is also a small race if you
   save something in the same moment the first sync after unlock is pulling.
 
-## Decisions for you
-1. **New record type `dailyLog`** (not in CLAUDE.md §5): remembers today's picked questions and skips /
-   "don't know" so the list is stable and skipped questions don't come straight back. It's encrypted like
-   everything else and uses a random id (ids are plaintext on the server, so no dates in them).
-   Fine to keep, or do you want skips tracked differently?
-2. **"How well I know them" in Phase 1 is coverage only** (categories with ≥1 answer out of 11, then answer
-   count). Real accuracy needs quiz comparisons, which is Phase 2.
-3. **Passphrase minimum is 10 characters** (my choice; CLAUDE.md doesn't say).
-4. **Recovery-key unlock forces choosing a new passphrase** (otherwise the old, possibly forgotten one stays).
-5. **Import** needs the passphrase (or recovery key) of the vault the file was exported from, then re-encrypts
-   with the current key. Settings are not imported; same-id records are overwritten.
-6. `firebase.json` has Firestore rules + Hosting (SPA rewrite). I did not create `.firebaserc`.
-7. Quiz rules in `firestore.rules` are deliberately left for Phase 2.
+## Decided (2026-12-18)
+- Keep the `dailyLog` record type (encrypted, random id).
+- "How well I know them" stays coverage-only until Phase 2.
+- Minimum passphrase is 12 characters, counted as visible characters (so an emoji counts as one). Enforced in
+  `src/crypto/vault.ts` (`createVault`, `rewrapWithNewPassphrase`) as well as in the UI. Not enforced on unlock.
+
+## Crypto review against CLAUDE.md §3 (2026-12-18)
+Already correct: PBKDF2-SHA-256 with 600k iterations and a 16-byte salt; a random 256-bit DEK wrapped with
+AES-GCM by both the passphrase KEK and the recovery key; a fresh 12-byte IV per encryption; the stored record
+shape; the DEK kept in memory only; idle and tab-close lock; `no-console`.
+
+Fixed:
+1. **Bug:** setting a new passphrase with a malformed recovery key threw a raw `Error` / `DataError` instead
+   of "That recovery key is not correct". All recovery-key parsing now goes through one helper.
+2. **Auto-lock on phones:** the idle lock used only a timer, and timers don't run while a phone has the tab
+   suspended. It now checks wall-clock time when the tab becomes visible or focused again, so a tab left for an
+   hour locks before anything is shown.
+3. **Vault meta is validated before use** (salt length, iteration bounds, wrapped-key sizes). A damaged or
+   hostile `vault/meta` with e.g. 10¹² iterations would otherwise freeze the device.
+4. **Explicit Firestore writes:** `putRecord` / `setVaultMeta` copy out exactly the allowed fields instead of
+   spreading the object, so a stray plaintext property can never be sent.
+5. **Lint gap:** the `crypto.subtle` rule missed `const { subtle } = crypto` and `crypto['subtle']`. Both
+   are now caught.
+6. Hardening: `importAesKey` is always non-extractable (the option was removed); raw DEK and recovery-key bytes
+   are zeroed after use; the passphrase and recovery wraps use separate AAD labels (defense-in-depth only,
+   since the two wraps already use different keys).
+   ⚠️ The AAD change means any vault created before this commit can't be unlocked. None should exist yet,
+   since nothing has run against Firebase.
+
+Tests now map one-to-one to §3's list (`describe('§3 …')` blocks in `src/crypto/crypto.test.ts`), plus:
+production 600k path once, NFKC normalisation, tampered wrapped keys/salt/iterations, IV uniqueness across
+records *and* wraps, per-vault salt, non-extractable keys, meta validation, passphrase policy; in
+`session.test.tsx`: the DEK/raw key bytes never land in IndexedDB/localStorage/sessionStorage, nothing secret
+or plaintext is passed to Firestore writes, and the suspended-tab auto-lock; in `repo.test.ts`: only the allowed
+fields are written. I checked that the persistence and auto-lock tests fail when the code is deliberately broken.
+
+Not covered by tests: Firebase's own SDK logging (it logs document paths, which contain only random ids).
+
+## PWA icons
+`public/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (full-bleed, for Android masks) match
+`icon.svg`. They are in the manifest and precache, and 192 is also the `apple-touch-icon`.
+
+## Open questions
+- CLAUDE.md §5 doesn't list `dailyLog` yet. Should I add it there so the spec stays the source of truth?
 
 ## Next
 Phase 2 (quiz links + knowledge score) — waiting for your go-ahead per CLAUDE.md §9.

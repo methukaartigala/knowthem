@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { type CreatedVault, createVault } from '../../crypto'
+import { type CreatedVault, MIN_PASSPHRASE_LENGTH, createVault, passphraseLength } from '../../crypto'
 import { Button, ErrorText, Field, Input } from '../../components/ui'
 import { useSession } from '../../store/session'
-
-export const MIN_PASSPHRASE = 10
 
 export function Setup() {
   const finishSetup = useSession((s) => s.finishSetup)
@@ -17,11 +15,13 @@ export function Setup() {
   async function create(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    if (pass.length < MIN_PASSPHRASE) return setError(`Use at least ${MIN_PASSPHRASE} characters. A few random words works well.`)
+    if (passphraseLength(pass) < MIN_PASSPHRASE_LENGTH) return setError(`Use at least ${MIN_PASSPHRASE_LENGTH} characters. A few random words works well.`)
     if (pass !== pass2) return setError("The two passphrases don't match.")
     setBusy(true)
     try {
       setVault(await createVault(pass))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create your vault.')
     } finally {
       setBusy(false)
     }
@@ -83,7 +83,7 @@ export function Setup() {
         This passphrase locks your data on this device. It is separate from your Google account and is never sent
         anywhere. You'll type it each time you open the app.
       </p>
-      <Field label="Passphrase" hint={`At least ${MIN_PASSPHRASE} characters.`}>
+      <Field label="Passphrase" hint={`At least ${MIN_PASSPHRASE_LENGTH} characters.`}>
         <Input type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} />
       </Field>
       <Field label="Type it again">

@@ -11,7 +11,15 @@ export async function getVaultMeta(uid: string): Promise<VaultMeta | null> {
   return snap.exists() ? (snap.data() as VaultMeta) : null
 }
 
-export const setVaultMeta = (uid: string, meta: VaultMeta) => setDoc(metaRef(uid), meta)
+// Fields are copied out explicitly so an object carrying anything extra can never leak it to the server.
+export const setVaultMeta = (uid: string, m: VaultMeta) =>
+  setDoc(metaRef(uid), {
+    version: m.version,
+    salt: m.salt,
+    iterations: m.iterations,
+    wrappedDekPass: { iv: m.wrappedDekPass.iv, ciphertext: m.wrappedDekPass.ciphertext },
+    wrappedDekRecovery: { iv: m.wrappedDekRecovery.iv, ciphertext: m.wrappedDekRecovery.ciphertext },
+  })
 
 export async function listRecords(uid: string): Promise<EncryptedRecord[]> {
   const snap = await getDocs(recordsCol(uid))
@@ -19,9 +27,9 @@ export async function listRecords(uid: string): Promise<EncryptedRecord[]> {
 }
 
 export function putRecord(uid: string, rec: EncryptedRecord) {
-  // The id lives in the document path, not the body.
-  const { id, ...body } = rec
-  return setDoc(doc(recordsCol(uid), id), body)
+  // The id lives in the document path. Only these five fields are ever written (CLAUDE.md §3).
+  const { type, iv, ciphertext, updatedAt, version } = rec
+  return setDoc(doc(recordsCol(uid), rec.id), { type, iv, ciphertext, updatedAt, version })
 }
 
 export const deleteRecord = (uid: string, id: string) => deleteDoc(doc(recordsCol(uid), id))

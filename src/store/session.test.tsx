@@ -84,6 +84,42 @@ it('sign out clears the local cache; delete-everything wipes server and device',
   expect(useSession.getState().status).toBe('needsSetup')
 })
 
+it('never writes the DEK (or any key) to IndexedDB, localStorage or sessionStorage', async () => {
+  await signIn()
+  const v = await createVault('my passphrase 1', 1000)
+  await useSession.getState().finishSetup(v.meta, v.dek)
+  await useData.getState().put('friend', { id: 'f', name: 'Fake Friend', customFields: [], createdAt: 0 })
+  await useData.getState().resync()
+
+  const dbs = await indexedDB.databases()
+  const seen: unknown[] = []
+  for (const { name } of dbs) {
+    const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open(name!); r.onsuccess = () => res(r.result); r.onerror = rej })
+    for (const store of Array.from(db.objectStoreNames)) {
+      const all = await new Promise<unknown[]>((res) => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result) })
+      seen.push(...all)
+    }
+    db.close()
+  }
+  expect(seen.length).toBeGreaterThan(0)
+  const walk = (x: unknown): boolean =>
+    x instanceof CryptoKey || x instanceof ArrayBuffer || ArrayBuffer.isView(x) ||
+    (typeof x === 'object' && x !== null && Object.values(x).some(walk))
+  expect(seen.some(walk)).toBe(false)
+  expect(JSON.stringify(seen)).not.toContain('Fake Friend')
+  expect(localStorage.length).toBe(0)
+  expect(sessionStorage.length).toBe(0)
+})
+
+it('sends only ciphertext to the server: vault meta and record bodies', async () => {
+  await signIn()
+  const v = await createVault('my passphrase 1', 1000)
+  await useSession.getState().finishSetup(v.meta, v.dek)
+  await useData.getState().put('friend', { id: 'f', name: 'Fake Friend', nickname: 'Fakey', customFields: [{ label: 'Pet', value: 'Biscuit' }], createdAt: 0 })
+  const sent = JSON.stringify([fb.setVaultMeta.mock.calls, fb.putRecord.mock.calls])
+  for (const secret of ['my passphrase 1', v.recoveryKey.replace(/-/g, ''), 'Fake Friend', 'Fakey', 'Biscuit', 'Pet']) expect(sent).not.toContain(secret)
+})
+
 describe('auto-lock', () => {
   function Probe({ minutes }: { minutes: number }) { useAutoLock(minutes); return null }
 
@@ -98,6 +134,19 @@ describe('auto-lock', () => {
     vi.advanceTimersByTime(9 * 60_000)
     expect(useSession.getState().status).toBe('unlocked')
     vi.advanceTimersByTime(2 * 60_000)
+    expect(useSession.getState().status).toBe('locked')
+    vi.useRealTimers()
+  })
+
+  it('locks on return if the phone suspended the tab past the idle limit (timers never fired)', async () => {
+    await signIn()
+    const v = await createVault('my passphrase 1', 1000)
+    await useSession.getState().finishSetup(v.meta, v.dek)
+    vi.useFakeTimers()
+    render(<Probe minutes={10} />)
+    vi.setSystemTime(Date.now() + 11 * 60_000) // wall clock moves, no timers run
+    expect(useSession.getState().status).toBe('unlocked')
+    document.dispatchEvent(new Event('visibilitychange'))
     expect(useSession.getState().status).toBe('locked')
     vi.useRealTimers()
   })

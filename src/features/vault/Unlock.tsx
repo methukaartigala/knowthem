@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button, ErrorText, Field, Input } from '../../components/ui'
 import { useSession } from '../../store/session'
-import { MIN_PASSPHRASE } from './Setup'
+import { MIN_PASSPHRASE_LENGTH, passphraseLength } from '../../crypto'
 
 export function Unlock() {
   const { unlock, recover, signOut, user } = useSession()
@@ -14,7 +14,7 @@ export function Unlock() {
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    if (mode === 'recovery' && pass.length < MIN_PASSPHRASE) return setError(`New passphrase needs at least ${MIN_PASSPHRASE} characters.`)
+    if (mode === 'recovery' && passphraseLength(pass) < MIN_PASSPHRASE_LENGTH) return setError(`New passphrase needs at least ${MIN_PASSPHRASE_LENGTH} characters.`)
     setBusy(true)
     try {
       if (mode === 'pass') await unlock(pass)
