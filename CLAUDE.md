@@ -125,6 +125,14 @@ Decrypted record types:
     for 7 days; "don't know" ones for 30 days.
   - `id` is a random UUID, never the date: record ids are plaintext in Firestore.
 
+- **Quiz** (Phase 2) — `id (= Firestore quiz id), friendId, questionIds[], key (quiz key, base64url),
+  createdAt, expiresAt, closed, importedResponseIds[], checkedAfterEnd?`
+  - Lives only in the encrypted vault: it is the one place the quiz key is stored.
+- **Comparison** (Phase 2) — `id, friendId, questionId, quizId, quizAnswerId, myValue, mySource,
+  myConfidence, theirValue, outcome: "right" | "partly" | "wrong" | null, auto, createdAt`
+  - My earlier answer set against the friend's quiz answer. `outcome: null` = waiting for me to mark
+    (free text). `auto: true` when the app decided it (choice, yes/no, scale).
+
 ### Question bank
 - Stored as plain JSON in `src/data/questions.json` (questions themselves aren't private).
 - Fields: `id, text, category, answerType ("short_text" | "choice" | "scale" | "yes_no"),

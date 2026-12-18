@@ -1,6 +1,7 @@
 # PROGRESS
 
-**Status: Phase 1 code is complete and the crypto review is done. `lint`, `test` (61 tests) and `build` all pass.**
+**Status: Phase 1 and Phase 2 code are complete. `lint`, `test` (117 tests), `test:rules` (35 emulator tests) and `build` all pass.**
+Phase 2 rules are deployed to the Firebase project. Nothing has been tried end to end with a real friend yet (see "Phase 2: not verified").
 It has NOT been run against a real Firebase project or on a phone — see "Not verified" below.
 
 ## Environment notes
@@ -98,3 +99,45 @@ Phase 2 (quiz links + knowledge score) — waiting for your go-ahead per CLAUDE.
   - "Friends since YEAR" became "added MONTH YEAR", because we don't store when a friendship began.
   - Profile bars show the 4 categories with the most answers.
   - The theme picker was removed from Settings because the design is light-only for now. The stored `theme` setting is untouched.
+
+
+## Phase 2 — quiz links and knowledge score (2026-12-18)
+Built in small steps, one commit each: records and rules → quiz crypto and repo → builder → share sheet →
+public quiz page → importing answers → comparison view → score and ranking.
+
+How it works
+- **Builder** (`/friends/:id/quiz/new`): 5–20 questions (ones I already answered about the friend come first, so they can
+  be checked), sensitive questions behind a toggle, open for 7/14/30 days (default 14).
+- **Keys:** a random 256-bit quiz key encrypts the quiz. The link is `/q/{quizId}#{key}`: the key is in the URL fragment,
+  which browsers never send. The key is also kept in my vault (`quiz` record). The server holds ciphertext plus the
+  few fields the rules need (`ownerUid`, `createdAt`, `expiresAt`, `open`).
+- **Friend's page** (`/q/:id`): no Google, no vault. They sign in anonymously on a *separate* Firebase app, so it can never
+  replace my Google session in the same browser. Answers are encrypted with the quiz key and written once, under the
+  friend's own uid (so a second write is an update, which the rules refuse). Any question can be skipped.
+- **Importing:** when the app opens (and when back online, or from "Check for answers") responses are decrypted and saved
+  as `source: "quiz"`, confidence 5 answers. Each is compared with my earlier answer: choice / yes-no / scale are
+  decided automatically, free text waits for me ("Your call") unless the words are identical.
+- **Score:** two numbers, never blended. *Guess accuracy* = checked guesses, right 1 / partly ½ / wrong 0, each weighted by
+  how sure I said I was (1–5); shown from 3 checked guesses. *Categories covered* = categories with at least one answer.
+  Ranking (`/ranking`) puts friends with an accuracy first, then the rest by coverage, with the explanation on the page.
+- **Rules** (`firestore.rules`, deployed): quizzes readable by id only while open and unexpired; only real (non-anonymous)
+  users can create; owner can only close or change expiry; responses write-once, only while open, owner-only read/delete.
+  35 emulator tests, including the app's own repo code.
+
+Decisions made along the way
+- One submission per link (no retakes); the quiz page says so up front.
+- The quiz page shows only the asker's first name (from their Google profile), never the friend's name.
+- A friend's own answer replaces mine in the Answers tab; the comparison view keeps both.
+- Deleting a friend also deletes their quizzes and responses from the server (best effort; offline the quiz just can't be
+  opened any more because the key goes with the record).
+- Junk written to a quiz by someone without the key is skipped for good, not retried.
+
+Phase 2: not verified (needs you)
+- **A real run with two devices.** I tested every piece (unit, UI, emulator rules, and the deployed rules with an anonymous
+  account), but not "sign in with Google → create a quiz → open the link on a phone → answer → see results", because
+  that needs your Google account and a public address.
+- **Hosting.** A quiz link only works for a friend if the app is hosted somewhere public (`firebase deploy --only hosting`
+  after `npm run build`; the Spark plan is enough). Opening the link from the dev server only works on this machine.
+- Anonymous sign-in is already enabled in your project (checked against the live backend).
+- Anyone who has the whole link can answer, and can answer once per browser profile: a friend using two browsers could
+  send two responses; the later one updates their answer.
