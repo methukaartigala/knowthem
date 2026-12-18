@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:rules": "npx -y firebase-tools@13 emulators:exec --only firestore --project demo-circle \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
     "firebase": "^13.5.1",
