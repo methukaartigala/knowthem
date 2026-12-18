@@ -12,6 +12,7 @@ import { FriendDetail } from './features/friends/FriendDetail'
 import { FriendForm } from './features/friends/FriendForm'
 import { FriendList } from './features/friends/FriendList'
 import { Today } from './features/questions/Today'
+import { QuizBuilder } from './features/quiz/QuizBuilder'
 import { Settings } from './features/settings/Settings'
 
 export function App() {
@@ -52,6 +53,7 @@ function ConfiguredApp() {
               <Route path="friends/new" element={<FriendForm />} />
               <Route path="friends/:id" element={<FriendDetail />} />
               <Route path="friends/:id/edit" element={<FriendForm />} />
+              <Route path="friends/:id/quiz/new" element={<QuizBuilder />} />
               <Route path="today" element={<Today />} />
               <Route path="settings" element={<Settings />} />
               <Route path="*" element={<FriendList />} />
