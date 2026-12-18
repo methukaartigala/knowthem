@@ -40,7 +40,7 @@ It has NOT been run against a real Firebase project or on a phone — see "Not v
   save something in the same moment the first sync after unlock is pulling.
 
 ## Decided (2026-12-18)
-- Keep the `dailyLog` record type (encrypted, random id).
+- Keep the `dailyLog` record type (encrypted, random id). Now documented in CLAUDE.md §5.
 - "How well I know them" stays coverage-only until Phase 2.
 - Minimum passphrase is 12 characters, counted as visible characters (so an emoji counts as one). Enforced in
   `src/crypto/vault.ts` (`createVault`, `rewrapWithNewPassphrase`) as well as in the UI. Not enforced on unlock.
@@ -80,9 +80,6 @@ Not covered by tests: Firebase's own SDK logging (it logs document paths, which 
 ## PWA icons
 `public/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (full-bleed, for Android masks) match
 `icon.svg`. They are in the manifest and precache, and 192 is also the `apple-touch-icon`.
-
-## Open questions
-- CLAUDE.md §5 doesn't list `dailyLog` yet. Should I add it there so the spec stays the source of truth?
 
 ## Next
 Phase 2 (quiz links + knowledge score) — waiting for your go-ahead per CLAUDE.md §9.

@@ -118,6 +118,12 @@ Decrypted record types:
 - **Prediction** (Phase 3) — `id, friendId, questionText, predictedAnswer,
   confidence, factsUsed: answerId[], createdAt, outcome: "right" | "partly" | "wrong" | null`
 - **Settings** — `aiProvider, dailyQuestionCount, autoLockMinutes, theme`
+- **DailyLog** — `id, date, planned: {friendId, questionId}[],
+  entries: {friendId, questionId, result}[]`
+  - One per day. `planned` keeps the day's questions stable when the app is reopened.
+  - `result`: `"answered" | "skipped" | "dont_know"`. Skipped questions aren't asked again
+    for 7 days; "don't know" ones for 30 days.
+  - `id` is a random UUID, never the date: record ids are plaintext in Firestore.
 
 ### Question bank
 - Stored as plain JSON in `src/data/questions.json` (questions themselves aren't private).
